@@ -63,11 +63,91 @@
 
   .loading, .empty-state{text-align:center; padding:60px 20px; color:#5a6b80;}
 
-  .tabs{display:flex; gap:4px; margin-bottom:20px; border-bottom:2px solid var(--tan);}
+  .tabs{display:flex; gap:4px; margin-bottom:20px; border-bottom:2px solid var(--tan); flex-wrap:wrap;}
   .tab-btn{background:none; border:none; padding:10px 18px; font-size:14px; font-weight:700; color:#5a6b80; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; font-family:inherit;}
   .tab-btn.active{color:var(--navy); border-bottom-color:var(--red);}
   .tab-panel{display:none;}
   .tab-panel.active{display:block;}
+
+  /* ---- CRM v2: shared ---- */
+  .card{background:#fff; border-radius:10px; padding:20px 22px; box-shadow:0 2px 8px rgba(16,42,67,0.08);}
+  .btn{display:inline-block; border:none; border-radius:8px; padding:10px 18px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; text-decoration:none;}
+  .btn-primary{background:var(--red); color:#fff;}
+  .btn-primary:hover{background:var(--red2);}
+  .btn-secondary{background:#fff; color:var(--navy); border:1.5px solid var(--tan);}
+  .btn-secondary:hover{background:var(--cream);}
+  .btn-ghost{background:none; color:var(--red); padding:6px 10px; font-size:13px;}
+  .btn-danger{background:#b91c1c; color:#fff;}
+  .btn:disabled{opacity:0.6; cursor:not-allowed;}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .field-row.single{grid-template-columns:1fr;}
+  .field label{display:block; font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:5px;}
+  .field input, .field select, .field textarea{width:100%; padding:10px 12px; border:1.5px solid var(--tan); border-radius:7px; font-size:14px; font-family:inherit; background:#fff;}
+  .field textarea{resize:vertical; min-height:60px;}
+  .hint{font-size:12px; color:#5a6b80; margin-top:4px;}
+  .pill{display:inline-block; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700;}
+  .pill-nuevo{background:#dbeafe; color:#1b466b;}
+  .pill-contactado{background:#fef3c7; color:#92620a;}
+  .pill-llamada-agendada{background:#dbeafe; color:#1d4ed8;}
+  .pill-propuesta-enviada{background:#ede9fe; color:#6d28d9;}
+  .pill-ganado{background:#dcfce7; color:#15803d;}
+  .pill-perdido{background:#fee2e2; color:#b91c1c;}
+  .pill-active{background:#dcfce7; color:#15803d;}
+  .pill-inactive{background:#f1f1f1; color:#777;}
+  .pill-overdue{background:#fee2e2; color:#b91c1c;}
+
+  /* Mi jornada */
+  .summary-grid{display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap;}
+  .summary-grid .stat-card{cursor:default;}
+  .task-group{margin-bottom:28px;}
+  .task-group h3{font-size:14px; color:var(--navy); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px;}
+  .task-group h3 .count{background:var(--tan); color:var(--navy); border-radius:999px; padding:1px 9px; font-size:12px; margin-left:6px;}
+  .task-item{background:#fff; border-radius:10px; box-shadow:0 2px 8px rgba(16,42,67,0.08); padding:14px 18px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;}
+  .task-item.overdue{border-left:4px solid #b91c1c;}
+  .task-item .task-main{flex:1; min-width:200px;}
+  .task-item .task-contact{font-weight:700; color:var(--navy); font-size:14.5px;}
+  .task-item .task-action{font-size:13px; color:#5a6b80;}
+  .task-item .task-due{font-size:12.5px; color:#5a6b80; margin-top:2px;}
+
+  /* Leads: toolbar + views */
+  .leads-toolbar{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap;}
+  .view-toggle{display:flex; gap:4px; background:var(--tan); border-radius:8px; padding:3px;}
+  .view-toggle button{background:none; border:none; padding:7px 14px; font-size:13px; font-weight:700; color:#5a6b80; border-radius:6px; cursor:pointer; font-family:inherit;}
+  .view-toggle button.active{background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(16,42,67,0.15);}
+  .filters-bar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;}
+  .filters-bar input, .filters-bar select{padding:8px 12px; border:1.5px solid var(--tan); border-radius:7px; font-size:13px; font-family:inherit; background:#fff;}
+
+  .board{display:flex; gap:14px; overflow-x:auto; padding-bottom:8px;}
+  .board-col{background:#eef1f6; border-radius:10px; padding:12px; min-width:230px; flex:1;}
+  .board-col h4{font-size:12.5px; color:var(--navy); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:10px; display:flex; justify-content:space-between; cursor:pointer;}
+  .board-card{background:#fff; border-radius:8px; padding:12px; margin-bottom:8px; box-shadow:0 1px 4px rgba(16,42,67,0.1); cursor:grab;}
+  .board-card:active{cursor:grabbing;}
+  .board-card .name{font-weight:700; font-size:13.5px; color:var(--navy);}
+  .board-card .org{font-size:12px; color:#5a6b80; margin-top:2px;}
+  .board-card .owner{font-size:11px; color:#5a6b80; margin-top:6px;}
+  .board-col.drag-over{background:#dce5ee;}
+
+  /* Lead ficha modal */
+  .modal-overlay{position:fixed; inset:0; background:rgba(16,42,67,0.5); display:none; align-items:flex-start; justify-content:center; padding:30px 16px; overflow-y:auto; z-index:50;}
+  .modal-overlay.open{display:flex;}
+  .modal-box{background:#fff; border-radius:14px; max-width:640px; width:100%; padding:28px; margin-bottom:30px;}
+  .modal-box h3{font-size:18px; color:var(--navy); margin-bottom:16px;}
+  .modal-close{float:right; background:none; border:none; font-size:20px; cursor:pointer; color:#5a6b80;}
+  .lead-top-info{background:var(--cream); border-radius:10px; padding:14px 16px; margin-bottom:16px; font-size:13.5px;}
+  .lead-top-info div{margin-bottom:4px;}
+  .history-item{border-left:3px solid var(--tan); padding:8px 0 8px 12px; margin-bottom:8px; font-size:13px;}
+  .history-item .meta{color:#5a6b80; font-size:11.5px; margin-top:2px;}
+
+  .admin-table{width:100%; border-collapse:collapse;}
+  .admin-table th{background:var(--tan); text-align:left; padding:10px 12px; font-size:11.5px; text-transform:uppercase; color:var(--navy);}
+  .admin-table td{padding:10px 12px; border-top:1px solid #eef1f5; font-size:13.5px;}
+
+  @media (max-width:760px){
+    .field-row{grid-template-columns:1fr;}
+    .board{flex-direction:column;}
+    .summary-grid{flex-direction:column;}
+  }
 
   .script-doc{background:#fff; border-radius:10px; box-shadow:0 2px 8px rgba(16,42,67,0.08); padding:32px; max-width:860px;}
   .script-doc h2{font-size:19px; color:var(--navy); margin:30px 0 6px;}
@@ -149,15 +229,56 @@
 
   <div class="wrap">
     <div class="tabs">
-      <button class="tab-btn active" data-tab="leads-tab">Leads</button>
+      <button class="tab-btn active" data-tab="day-tab">Mi jornada</button>
+      <button class="tab-btn" data-tab="leads-tab">Leads</button>
       <button class="tab-btn" data-tab="script-tab">Guion de ventas</button>
       <button class="tab-btn" data-tab="presentation-tab">Presentación</button>
+      <button class="tab-btn" data-tab="admin-tab" id="admin-tab-btn" style="display:none;">Administración</button>
     </div>
 
-    <div id="leads-tab" class="tab-panel active">
+    <!-- ===== Mi jornada ===== -->
+    <div id="day-tab" class="tab-panel active">
+      <div class="summary-grid" id="summary-grid"></div>
+      <div id="day-container"><div class="loading">Cargando tu jornada...</div></div>
+    </div>
+
+    <!-- ===== Leads ===== -->
+    <div id="leads-tab" class="tab-panel">
+      <div class="leads-toolbar">
+        <button class="btn btn-primary" id="new-lead-btn">+ Registrar lead</button>
+        <div class="view-toggle">
+          <button class="active" data-view="list">Lista</button>
+          <button data-view="board">Tablero</button>
+        </div>
+      </div>
+      <div class="filters-bar">
+        <input type="text" id="lead-search" placeholder="Buscar por nombre, institución, teléfono o correo...">
+        <select id="filter-status"><option value="">Todas las etapas</option></select>
+        <select id="filter-owner" style="display:none;"><option value="">Todos los responsables</option></select>
+      </div>
       <div class="stats-row" id="stats-row"></div>
       <div id="leads-container">
         <div class="loading">Cargando leads...</div>
+      </div>
+    </div>
+
+    <!-- ===== Administración ===== -->
+    <div id="admin-tab" class="tab-panel">
+      <div class="card" style="margin-bottom:20px;">
+        <h3 style="font-size:16px; color:var(--navy); margin-bottom:14px;">Invitar nuevo usuario</h3>
+        <form id="invite-form" class="field-row">
+          <div class="field"><label>Correo</label><input type="email" id="invite-email" required></div>
+          <div class="field"><label>Contraseña temporal</label><input type="password" id="invite-password" minlength="8" required></div>
+          <div class="field"><label>Rol</label><select id="invite-role"><option value="closer">Asesor comercial</option><option value="admin">Administrador</option></select></div>
+          <div class="field" style="align-self:end;"><button type="submit" class="btn btn-primary" style="width:100%;">Invitar</button></div>
+        </form>
+        <div class="hint" id="invite-feedback"></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <table class="admin-table">
+          <thead><tr><th>Correo</th><th>Rol</th><th>Estado</th><th>Desde</th><th>Acciones</th></tr></thead>
+          <tbody id="users-table-body"></tbody>
+        </table>
       </div>
     </div>
 
@@ -371,16 +492,146 @@
   </div>
 </div>
 
+<!-- ===== Modal: nuevo lead ===== -->
+<div class="modal-overlay" id="new-lead-modal">
+  <div class="modal-box">
+    <button class="modal-close" data-close-modal="new-lead-modal">&times;</button>
+    <h3 id="new-lead-title">Registrar lead</h3>
+    <form id="new-lead-form">
+      <div class="field-row">
+        <div class="field"><label>Nombre *</label><input type="text" id="nl-name" required></div>
+        <div class="field">
+          <label>Tipo</label>
+          <select id="nl-type">
+            <option value="individual">Profesional individual</option>
+            <option value="institucion">Institución</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>WhatsApp / Teléfono</label><input type="text" id="nl-phone" placeholder="+1 809 000 0000"></div>
+        <div class="field"><label>Correo</label><input type="email" id="nl-email"></div>
+      </div>
+      <p class="hint" style="margin-bottom:14px;">Necesitas al menos un medio de contacto (teléfono o correo). Puedes completar el resto después.</p>
+
+      <button type="button" class="btn-ghost" id="toggle-more-fields" style="padding-left:0; margin-bottom:10px;">+ Completar más datos</button>
+
+      <div id="more-fields" style="display:none;">
+        <div class="field-row" id="institution-fields" style="display:none;">
+          <div class="field"><label>Institución (hospital / clínica / empresa)</label><input type="text" id="nl-org"></div>
+          <div class="field"><label>Cargo del contacto</label><input type="text" id="nl-title"></div>
+        </div>
+        <div class="field-row" id="decision-maker-row" style="display:none;">
+          <div class="field"><label>¿Quién decide la compra?</label><input type="text" id="nl-decision"></div>
+          <div class="field"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>País</label><input type="text" id="nl-country"></div>
+          <div class="field"><label>Programa / servicio de interés</label><input type="text" id="nl-interest"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Origen del lead</label><input type="text" id="nl-source" placeholder="Referido, web, evento..."></div>
+          <div class="field"><label>Próximo seguimiento</label><input type="datetime-local" id="nl-followup"></div>
+        </div>
+        <div class="field-row single">
+          <div class="field"><label>Notas</label><textarea id="nl-notes"></textarea></div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:6px;">
+        <button type="submit" class="btn btn-primary">Guardar lead</button>
+        <button type="button" class="btn btn-secondary" data-close-modal="new-lead-modal">Cancelar</button>
+      </div>
+      <div class="hint" id="new-lead-feedback"></div>
+    </form>
+
+    <div id="duplicate-warning" style="display:none; margin-top:16px; background:#fef3c7; border-radius:8px; padding:14px;">
+      <p style="font-size:13.5px; margin-bottom:10px;">Ya existe un lead con ese teléfono o correo: <strong id="duplicate-name"></strong>. ¿Es la misma persona/institución?</p>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="duplicate-view-btn">Ver ese lead</button>
+        <button class="btn btn-primary" id="duplicate-create-anyway-btn">Crear de todas formas</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Modal: ficha de lead ===== -->
+<div class="modal-overlay" id="lead-detail-modal">
+  <div class="modal-box" style="max-width:720px;">
+    <button class="modal-close" data-close-modal="lead-detail-modal">&times;</button>
+    <h3 id="ld-name">Cargando...</h3>
+    <div class="lead-top-info" id="ld-top-info"></div>
+
+    <div class="btn-row" style="margin-bottom:18px;" id="ld-quick-actions"></div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h4 style="font-size:14px; color:var(--navy); margin-bottom:10px;">Registrar actividad</h4>
+      <form id="activity-form">
+        <div class="field-row">
+          <div class="field">
+            <label>Tipo</label>
+            <select id="act-type">
+              <option value="llamada">Llamada</option>
+              <option value="mensaje">Mensaje</option>
+              <option value="reunion">Reunión</option>
+              <option value="propuesta">Propuesta</option>
+              <option value="nota">Nota</option>
+            </select>
+          </div>
+          <div class="field"><label>Etapa</label><select id="act-status"></select></div>
+        </div>
+        <div class="field-row single">
+          <div class="field"><label>¿Qué se habló?</label><textarea id="act-content" placeholder="Resultado de la conversación..."></textarea></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Próxima acción</label>
+            <select id="act-next-type">
+              <option value="">— Ninguna por ahora —</option>
+              <option value="llamar">Llamar</option>
+              <option value="enviar_propuesta">Enviar propuesta</option>
+              <option value="enviar_whatsapp">Enviar WhatsApp</option>
+              <option value="reunion">Reunión</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="field"><label>Fecha de la próxima acción</label><input type="datetime-local" id="act-next-due"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <span class="hint" id="activity-feedback"></span>
+      </form>
+    </div>
+
+    <h4 style="font-size:14px; color:var(--navy); margin-bottom:10px;">Historial</h4>
+    <div id="ld-history"></div>
+  </div>
+</div>
+
+<!-- ===== Modal: reprogramar tarea ===== -->
+<div class="modal-overlay" id="reschedule-modal">
+  <div class="modal-box" style="max-width:420px;">
+    <button class="modal-close" data-close-modal="reschedule-modal">&times;</button>
+    <h3>Reprogramar</h3>
+    <form id="reschedule-form">
+      <div class="field" style="margin-bottom:14px;">
+        <label><input type="checkbox" id="resched-no-show" style="width:auto; margin-right:6px;">No asistió a la cita original</label>
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label>Nueva fecha</label>
+        <input type="datetime-local" id="resched-new-due" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Confirmar</button>
+    </form>
+  </div>
+</div>
+
+<script src="admin.js"></script>
 <script>
 (function(){
-  const STATUSES = ['nuevo', 'contactado', 'llamada agendada', 'propuesta enviada', 'ganado', 'perdido'];
-
   const loginScreen = document.getElementById('login-screen');
   const appScreen = document.getElementById('app-screen');
   const loginForm = document.getElementById('login-form');
   const loginError = document.getElementById('login-error');
-  const leadsContainer = document.getElementById('leads-container');
-  const statsRow = document.getElementById('stats-row');
   const userLabel = document.getElementById('user-label');
   const logoutBtn = document.getElementById('logout-btn');
 
@@ -390,129 +641,16 @@
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(btn.dataset.tab).classList.add('active');
+      if (window.CRM && window.CRM.onTabShown) window.CRM.onTabShown(btn.dataset.tab);
     });
   });
 
-  function statusClass(status) {
-    return 'status-' + status.replace(/\s+/g, '-');
-  }
-
-  function renderStats(leads) {
-    const counts = {};
-    STATUSES.forEach(s => counts[s] = 0);
-    leads.forEach(l => { if (counts[l.status] !== undefined) counts[l.status]++; });
-
-    statsRow.innerHTML = STATUSES.map(s => `
-      <div class="stat-card">
-        <div class="num">${counts[s]}</div>
-        <div class="label">${s}</div>
-      </div>
-    `).join('') + `
-      <div class="stat-card">
-        <div class="num">${leads.length}</div>
-        <div class="label">Total</div>
-      </div>
-    `;
-  }
-
-  function renderLeads(leads) {
-    if (leads.length === 0) {
-      leadsContainer.innerHTML = '<div class="empty-state">Aún no hay leads registrados.</div>';
-      return;
-    }
-
-    const rows = leads.map(lead => `
-      <tr data-id="${lead.id}">
-        <td data-label="Fecha">${new Date(lead.created_at).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' })}</td>
-        <td data-label="Nombre">${escapeHtml(lead.name)}</td>
-        <td data-label="Institución">${escapeHtml(lead.organization || '—')}</td>
-        <td data-label="Email">${escapeHtml(lead.email || '—')}</td>
-        <td data-label="Tamaño equipo">${escapeHtml(lead.team_size || '—')}</td>
-        <td data-label="Fuente">${escapeHtml(lead.source || '—')}</td>
-        <td data-label="Estado">
-          <select class="status-select ${statusClass(lead.status)}" data-field="status">
-            ${STATUSES.map(s => `<option value="${s}" ${s === lead.status ? 'selected' : ''}>${s}</option>`).join('')}
-          </select>
-        </td>
-        <td data-label="Notas">
-          <textarea class="notes-input" data-field="notes" placeholder="Notas de seguimiento...">${escapeHtml(lead.notes || '')}</textarea>
-          <button class="save-btn">Guardar</button>
-          <span class="saved-badge">✓ Guardado</span>
-        </td>
-      </tr>
-    `).join('');
-
-    leadsContainer.innerHTML = `
-      <table>
-        <thead>
-          <tr>
-            <th>Fecha</th><th>Nombre</th><th>Institución</th><th>Email</th>
-            <th>Tamaño equipo</th><th>Fuente</th><th>Estado</th><th>Notas</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
-    `;
-
-    leadsContainer.querySelectorAll('tr[data-id]').forEach(row => {
-      const id = row.getAttribute('data-id');
-      const saveBtn = row.querySelector('.save-btn');
-      const statusSelect = row.querySelector('[data-field="status"]');
-      const notesInput = row.querySelector('[data-field="notes"]');
-      const savedBadge = row.querySelector('.saved-badge');
-
-      statusSelect.addEventListener('change', () => {
-        statusSelect.className = 'status-select ' + statusClass(statusSelect.value);
-      });
-
-      saveBtn.addEventListener('click', async () => {
-        saveBtn.disabled = true;
-        saveBtn.textContent = 'Guardando...';
-        try {
-          await fetch('/api/admin/leads', {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ id, status: statusSelect.value, notes: notesInput.value }),
-          });
-          savedBadge.style.display = 'inline';
-          setTimeout(() => { savedBadge.style.display = 'none'; }, 2000);
-        } catch (e) {
-          alert('Error al guardar. Intenta de nuevo.');
-        }
-        saveBtn.disabled = false;
-        saveBtn.textContent = 'Guardar';
-      });
-    });
-  }
-
-  function escapeHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-  }
-
-  async function loadLeads() {
-    try {
-      const res = await fetch('/api/admin/leads');
-      if (res.status === 401) {
-        showLogin();
-        return false;
-      }
-      const data = await res.json();
-      renderStats(data.leads);
-      renderLeads(data.leads);
-      return true;
-    } catch (e) {
-      leadsContainer.innerHTML = '<div class="empty-state">Error al cargar los leads.</div>';
-      return true;
-    }
-  }
-
-  function showApp(email) {
+  function showApp(email, role) {
     loginScreen.style.display = 'none';
     appScreen.style.display = 'block';
     userLabel.textContent = email;
-    loadLeads();
+    document.getElementById('admin-tab-btn').style.display = role === 'admin' ? '' : 'none';
+    if (window.CRM) window.CRM.init(role);
   }
 
   function showLogin() {
@@ -548,7 +686,7 @@
       });
       const data = await res.json();
       if (data.ok) {
-        showApp(data.email);
+        showApp(data.email, data.role);
       } else {
         loginError.style.display = 'block';
       }
@@ -573,7 +711,7 @@
       });
       const data = await res.json();
       if (data.ok) {
-        showApp(data.email);
+        showApp(data.email, data.role);
       } else {
         const messages = {
           invalid_invite_code: 'Código de invitación inválido.',
@@ -599,7 +737,7 @@
   fetch('/api/admin/me').then(async (res) => {
     if (res.status === 200) {
       const data = await res.json();
-      showApp(data.email);
+      showApp(data.email, data.role);
     } else {
       showLogin();
     }
