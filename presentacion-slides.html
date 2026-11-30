@@ -152,28 +152,33 @@
   }
   #s2 ul li::before { content: "⚠"; position: absolute; left: 0; color: var(--gold); }
 
-  /* ---- Slide 3: Program intro ---- */
+  /* ---- Slide 3: Program intro (5 reasons from the script) ---- */
   #s3 {
     background: var(--cream);
-    align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: 60px;
+    padding: 50px 80px;
   }
-  #s3 img.logo-big { width: 130px; height: 130px; margin-bottom: 28px; }
-  #s3 h2 { font-size: 38px; color: var(--navy); margin: 0 0 10px; font-weight: 800; }
-  #s3 .sub { font-size: 18px; color: var(--muted); margin-bottom: 40px; }
-  #s3 .pillars { display: flex; gap: 20px; }
-  #s3 .pillar {
+  #s3 .eyebrow { color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  #s3 h2 { font-size: 30px; color: var(--navy); margin: 0 0 22px; font-weight: 800; }
+  #s3 .reasons { display: flex; flex-direction: column; gap: 12px; }
+  #s3 .reason {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
     background: #fff;
     border: 1px solid #e3ddd0;
-    border-radius: 14px;
-    padding: 24px 26px;
-    width: 220px;
-    box-shadow: 0 4px 16px rgba(13,34,64,0.06);
+    border-radius: 12px;
+    padding: 14px 20px;
   }
-  #s3 .pillar .num { font-size: 30px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
-  #s3 .pillar .label { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+  #s3 .reason .num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  #s3 .reason .label { font-size: 13px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
+  #s3 .reason p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink); }
 
   /* ---- Slide 4: Israel authority ---- */
   #s4 {
@@ -358,14 +363,30 @@
   </section>
 
   <section class="slide light" id="s3">
-    <div class="brand-chip" style="top:24px;"><img src="logo.png" alt=""><span style="color:var(--navy);">Seguridad y Safety Hospitalaria</span></div>
-    <img class="logo-big" src="logo.png" alt="Logo">
-    <h2>Capacitación en vivo, con protocolos reales</h2>
-    <p class="sub">No es teoría genérica. Es el mismo estándar que usan hospitales acreditados en Estados Unidos.</p>
-    <div class="pillars">
-      <div class="pillar"><div class="num">9</div><div class="label">Semanas de programa</div></div>
-      <div class="pillar"><div class="num">18</div><div class="label">Clases en vivo</div></div>
-      <div class="pillar"><div class="num">100%</div><div class="label">En español, vía Skool</div></div>
+    <div class="brand-chip"><img src="logo.png" alt=""><span style="color:var(--navy);">Seguridad y Safety Hospitalaria</span></div>
+    <div class="eyebrow">El programa</div>
+    <h2>Cómo funciona</h2>
+    <div class="reasons">
+      <div class="reason">
+        <div class="num">1</div>
+        <div><div class="label">Qué es</div><p>Programa institucional de 9 semanas, con 18 clases en vivo — dos veces por semana — 100% en español.</p></div>
+      </div>
+      <div class="reason">
+        <div class="num">2</div>
+        <div><div class="label">Por qué es distinto</div><p>No es un curso genérico de seguridad comercial. Son los mismos protocolos usados en hospitales acreditados de Estados Unidos, adaptados a Latinoamérica.</p></div>
+      </div>
+      <div class="reason">
+        <div class="num">3</div>
+        <div><div class="label">Quién lo enseña</div><p>Israel Peña: gestiona la seguridad física de un hospital de EE. UU. y es Oficial Adjunto del Sheriff.</p></div>
+      </div>
+      <div class="reason">
+        <div class="num">4</div>
+        <div><div class="label">Formato</div><p>No es un curso pregrabado. Clases en vivo, ejercicios prácticos y preguntas directas al instructor, dentro de nuestra comunidad en Skool.</p></div>
+      </div>
+      <div class="reason">
+        <div class="num">5</div>
+        <div><div class="label">Qué se llevan</div><p>Certificado de finalización y acceso a la comunidad privada para resolver dudas durante todo el programa.</p></div>
+      </div>
     </div>
     <div class="slide-num">3 / 7</div>
   </section>
@@ -442,9 +463,9 @@
 
   <section class="slide" id="s7">
     <img class="logo" src="logo.png" alt="Logo">
-    <h2>Solicite una propuesta para su institución</h2>
-    <div class="domain">safetyhospitalaria.com</div>
-    <div class="next-step">Le enviamos la propuesta formal con el paquete y la inversión que platicamos hoy mismo.</div>
+    <h2>¿Listos para capacitar a su equipo?</h2>
+    <div class="domain">Seguridad y Safety Hospitalaria</div>
+    <div class="next-step">Le mandamos hoy mismo la propuesta formal con el paquete [X] y la inversión que platicamos. Solo necesitamos su correo.</div>
     <div class="slide-num">7 / 7</div>
   </section>
 
