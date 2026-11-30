@@ -14,10 +14,10 @@ export async function getSession(request, env) {
   if (parts.length !== 2) return null;
   const [userId, tokenHash] = parts;
 
-  const user = await env.DB.prepare('SELECT id, email, password_hash, role FROM users WHERE id = ?')
+  const user = await env.DB.prepare('SELECT id, email, password_hash, role, active FROM users WHERE id = ?')
     .bind(userId)
     .first();
-  if (!user) return null;
+  if (!user || !user.active) return null;
 
   const expectedHash = await sha256Hex(`${user.id}:${user.password_hash}`);
   if (expectedHash !== tokenHash) return null;
@@ -25,11 +25,19 @@ export async function getSession(request, env) {
   return { id: user.id, email: user.email, role: user.role };
 }
 
+// Throws a Response (via the caller returning it) when the session is missing
+// or isn't 'admin' — call sites do `const deny = requireAdmin(session); if (deny) return deny;`
+export function requireAdmin(session) {
+  if (!session) return jsonResponse({ ok: false, error: 'unauthorized' }, 401);
+  if (session.role !== 'admin') return jsonResponse({ ok: false, error: 'forbidden' }, 403);
+  return null;
+}
+
 export async function verifyLogin(email, password, env) {
-  const user = await env.DB.prepare('SELECT id, email, password_hash, role FROM users WHERE email = ?')
+  const user = await env.DB.prepare('SELECT id, email, password_hash, role, active FROM users WHERE email = ?')
     .bind(email.toLowerCase().trim())
     .first();
-  if (!user) return null;
+  if (!user || !user.active) return null;
 
   const passwordHash = await sha256Hex(password);
   if (passwordHash !== user.password_hash) return null;
