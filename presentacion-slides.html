@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Seguridad y Safety Hospitalaria — Presentación</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root {
+    --navy: #0d2240;
+    --navy2: #163a59;
+    --gold: #c9a24b;
+    --gold-soft: #e9dcb8;
+    --cream: #f7f5ef;
+    --ink: #16202c;
+    --muted: #5a6b80;
+    --accent: #8a1f1f;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #05101e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .slide.active { display: flex; }
+
+  /* ---- Shared chrome ---- */
+  .slide-num {
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    z-index: 5;
+  }
+  .slide.light .slide-num { color: rgba(13,34,64,0.4); }
+  .brand-chip {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 5;
+  }
+  .brand-chip img { width: 28px; height: 28px; }
+  .brand-chip span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+  }
+  .slide.light .brand-chip span { color: var(--navy); }
+
+  /* ---- Slide 1: Cover ---- */
+  #s1 {
+    background: linear-gradient(135deg, #0d2240 0%, #163a59 55%, #0d2240 100%);
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+  }
+  #s1::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(201,162,75,0.15), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(201,162,75,0.12), transparent 40%);
+  }
+  #s1 img.logo {
+    width: 110px;
+    height: 110px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  #s1 h1 {
+    font-size: 46px;
+    margin: 0 0 6px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    position: relative;
+  }
+  #s1 .sub {
+    font-size: 20px;
+    color: var(--gold-soft);
+    margin: 0 0 36px;
+    font-weight: 600;
+    position: relative;
+  }
+  #s1 .tagline {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    max-width: 560px;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  /* ---- Slide 2: Problem/agitation ---- */
+  #s2 {
+    background: #0d2240;
+    color: #fff;
+    flex-direction: row;
+  }
+  #s2 .img-half {
+    width: 46%;
+    position: relative;
+    overflow: hidden;
+  }
+  #s2 .img-half img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9) brightness(0.75); }
+  #s2 .img-half::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 60%, #0d2240 100%);
+  }
+  #s2 .text-half {
+    width: 54%;
+    padding: 80px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #s2 .eyebrow { color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+  #s2 h2 { font-size: 34px; line-height: 1.25; margin: 0 0 24px; font-weight: 800; }
+  #s2 ul { list-style: none; padding: 0; margin: 0; }
+  #s2 ul li {
+    font-size: 17px;
+    padding: 10px 0 10px 28px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.9);
+  }
+  #s2 ul li::before { content: "⚠"; position: absolute; left: 0; color: var(--gold); }
+
+  /* ---- Slide 3: Program intro ---- */
+  #s3 {
+    background: var(--cream);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px;
+  }
+  #s3 img.logo-big { width: 130px; height: 130px; margin-bottom: 28px; }
+  #s3 h2 { font-size: 38px; color: var(--navy); margin: 0 0 10px; font-weight: 800; }
+  #s3 .sub { font-size: 18px; color: var(--muted); margin-bottom: 40px; }
+  #s3 .pillars { display: flex; gap: 20px; }
+  #s3 .pillar {
+    background: #fff;
+    border: 1px solid #e3ddd0;
+    border-radius: 14px;
+    padding: 24px 26px;
+    width: 220px;
+    box-shadow: 0 4px 16px rgba(13,34,64,0.06);
+  }
+  #s3 .pillar .num { font-size: 30px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
+  #s3 .pillar .label { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+
+  /* ---- Slide 4: Israel authority ---- */
+  #s4 {
+    background: var(--navy);
+    flex-direction: column;
+    color: #fff;
+  }
+  #s4 .photo-strip {
+    width: 100%;
+    height: 34%;
+    position: relative;
+    overflow: hidden;
+    background: #0a1c33;
+  }
+  #s4 .photo-strip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+  }
+  #s4 .photo-strip::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 70%, var(--navy) 100%);
+  }
+  #s4 .text-half {
+    flex: 1;
+    width: 100%;
+    padding: 36px 70px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #s4 .eyebrow { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  #s4 h2 { font-size: 30px; margin: 0 0 4px; font-weight: 800; }
+  #s4 .role { font-size: 14.5px; color: var(--gold-soft); margin-bottom: 18px; font-weight: 600; }
+  #s4 .credential {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  #s4 .credential .icon {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(201,162,75,0.15);
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+  #s4 .credential p { margin: 0; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,0.88); }
+  #s4 .credential strong { color: #fff; }
+
+  /* ---- Slide 5: Curriculum ---- */
+  #s5 { background: var(--cream); padding: 50px 70px; justify-content: center; }
+  #s5 .eyebrow { color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  #s5 h2 { font-size: 28px; color: var(--navy); margin: 0 0 22px; font-weight: 800; }
+  #s5 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  #s5 .item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--accent);
+    border-top: 1px solid #e3ddd0;
+    border-right: 1px solid #e3ddd0;
+    border-bottom: 1px solid #e3ddd0;
+  }
+  #s5 .item .num { font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+  #s5 .item .label { font-size: 13.5px; font-weight: 700; color: var(--navy); margin-top: 3px; line-height: 1.3; }
+
+  /* ---- Slide 6: Packages ---- */
+  #s6 { background: var(--cream); padding: 60px 70px; justify-content: center; }
+  #s6 .eyebrow { color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  #s6 h2 { font-size: 30px; color: var(--navy); margin: 0 0 26px; font-weight: 800; }
+  #s6 .cards { display: flex; gap: 16px; }
+  #s6 .pkg {
+    flex: 1;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e3ddd0;
+    padding: 22px 20px;
+    position: relative;
+  }
+  #s6 .pkg.featured {
+    border: 2px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(201,162,75,0.18);
+  }
+  #s6 .pkg .ribbon {
+    position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--navy);
+    font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  #s6 .pkg .name { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  #s6 .pkg .size { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  #s6 .pkg .price { font-size: 19px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+
+  /* ---- Slide 7: CTA ---- */
+  #s7 {
+    background: linear-gradient(135deg, #0d2240 0%, #163a59 100%);
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  #s7 img.logo { width: 90px; height: 90px; margin-bottom: 24px; }
+  #s7 h2 { font-size: 36px; margin: 0 0 14px; font-weight: 800; }
+  #s7 .domain {
+    font-size: 22px; color: var(--gold); font-weight: 800; margin-bottom: 36px;
+  }
+  #s7 .next-step {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,162,75,0.4);
+    border-radius: 14px;
+    padding: 20px 32px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    max-width: 480px;
+  }
+
+  /* ---- Nav controls ---- */
+  .nav-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    background: rgba(13,34,64,0.55);
+    color: #fff;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .nav-btn:hover { background: rgba(13,34,64,0.85); }
+  #prev-btn { left: 18px; }
+  #next-btn { right: 18px; }
+  .progress {
+    position: fixed;
+    bottom: 0; left: 0;
+    height: 4px;
+    background: var(--gold);
+    z-index: 20;
+    transition: width 0.2s;
+  }
+  @media print {
+    .nav-btn, .progress { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <section class="slide active" id="s1">
+    <div class="brand-chip"><img src="logo.png" alt=""><span>Seguridad y Safety Hospitalaria</span></div>
+    <img class="logo" src="logo.png" alt="Logo">
+    <h1>Seguridad y Safety Hospitalaria</h1>
+    <p class="sub">Capacitación institucional en vivo</p>
+    <p class="tagline">Protocolos reales de hospitales acreditados de Estados Unidos, adaptados a su institución.</p>
+    <div class="slide-num">1 / 7</div>
+  </section>
+
+  <section class="slide" id="s2">
+    <div class="img-half"><img src="images/hospital_interior.jpg" alt=""></div>
+    <div class="text-half">
+      <div class="eyebrow">La realidad que enfrentan hoy</div>
+      <h2>¿Su equipo sabe qué hacer en los primeros 60 segundos de una crisis?</h2>
+      <ul>
+        <li>Violencia en urgencias</li>
+        <li>Intento de sustracción en maternidad</li>
+        <li>Fuga de pacientes</li>
+        <li>Amenazas en áreas de alto tráfico</li>
+      </ul>
+    </div>
+    <div class="slide-num">2 / 7</div>
+  </section>
+
+  <section class="slide light" id="s3">
+    <div class="brand-chip" style="top:24px;"><img src="logo.png" alt=""><span style="color:var(--navy);">Seguridad y Safety Hospitalaria</span></div>
+    <img class="logo-big" src="logo.png" alt="Logo">
+    <h2>Capacitación en vivo, con protocolos reales</h2>
+    <p class="sub">No es teoría genérica. Es el mismo estándar que usan hospitales acreditados en Estados Unidos.</p>
+    <div class="pillars">
+      <div class="pillar"><div class="num">9</div><div class="label">Semanas de programa</div></div>
+      <div class="pillar"><div class="num">18</div><div class="label">Clases en vivo</div></div>
+      <div class="pillar"><div class="num">100%</div><div class="label">En español, vía Skool</div></div>
+    </div>
+    <div class="slide-num">3 / 7</div>
+  </section>
+
+  <section class="slide" id="s4">
+    <div class="photo-strip"><img src="images/israel-profesional.jpg" alt="Israel Peña"></div>
+    <div class="text-half">
+      <div class="eyebrow">Quién lo enseña</div>
+      <h2>Israel Peña</h2>
+      <p class="role">Gerente de Seguridad Hospitalaria · Oficial Adjunto del Sheriff, Estados Unidos</p>
+      <div class="credential">
+        <div class="icon">🏥</div>
+        <p><strong>Gestiona la seguridad física</strong> de un hospital en funcionamiento en Estados Unidos — no es teoría de salón, son protocolos que aplica todos los días.</p>
+      </div>
+      <div class="credential">
+        <div class="icon">⭐</div>
+        <p><strong>Oficial Adjunto del Sheriff</strong> — entiende la coordinación real con las fuerzas del orden cuando un incidente escala más allá del hospital.</p>
+      </div>
+      <div class="credential">
+        <div class="icon">🎓</div>
+        <p>Adapta cada caso práctico a los planos, turnos y personal real de la institución que contrata el programa.</p>
+      </div>
+    </div>
+    <div class="slide-num">4 / 7</div>
+  </section>
+
+  <section class="slide light" id="s5">
+    <div class="brand-chip"><img src="logo.png" alt=""><span style="color:var(--navy);">Seguridad y Safety Hospitalaria</span></div>
+    <div class="eyebrow">Temario · 9 semanas</div>
+    <h2>Lo que su equipo aprenderá</h2>
+    <div class="grid">
+      <div class="item"><div class="num">SEMANA 1</div><div class="label">Fundamentos de seguridad hospitalaria</div></div>
+      <div class="item"><div class="num">SEMANA 2</div><div class="label">Evaluación de riesgos</div></div>
+      <div class="item"><div class="num">SEMANA 3</div><div class="label">Control de acceso</div></div>
+      <div class="item"><div class="num">SEMANA 4</div><div class="label">Violencia laboral y desescalada</div></div>
+      <div class="item"><div class="num">SEMANA 5</div><div class="label">Códigos de emergencia</div></div>
+      <div class="item"><div class="num">SEMANA 6</div><div class="label">Seguridad infantil</div></div>
+      <div class="item"><div class="num">SEMANA 7</div><div class="label">Fuerzas del orden y salud conductual</div></div>
+      <div class="item"><div class="num">SEMANA 8</div><div class="label">Fuga, contrabando, VIP y huelgas</div></div>
+      <div class="item"><div class="num">SEMANA 9</div><div class="label">Cultura de safety y certificación</div></div>
+    </div>
+    <div class="slide-num">5 / 7</div>
+  </section>
+
+  <section class="slide light" id="s6">
+    <div class="brand-chip"><img src="logo.png" alt=""><span style="color:var(--navy);">Seguridad y Safety Hospitalaria</span></div>
+    <div class="eyebrow">Paquetes institucionales</div>
+    <h2>Un paquete para cada tamaño de institución</h2>
+    <div class="cards">
+      <div class="pkg">
+        <div class="name">Clínica</div>
+        <div class="size">Hasta 10 participantes</div>
+        <div class="price">$3,000 – $4,000</div>
+      </div>
+      <div class="pkg featured">
+        <div class="ribbon">★ Más solicitado</div>
+        <div class="name">Hospital</div>
+        <div class="size">Hasta 25 participantes</div>
+        <div class="price">$4,500 – $6,000</div>
+      </div>
+      <div class="pkg">
+        <div class="name">Red Hospitalaria</div>
+        <div class="size">Hasta 50 · varias sedes</div>
+        <div class="price">$6,500 – $8,000</div>
+      </div>
+      <div class="pkg">
+        <div class="name">Empresa de Seguridad</div>
+        <div class="size">Personal propio</div>
+        <div class="price">Cotización</div>
+      </div>
+    </div>
+    <div class="slide-num">6 / 7</div>
+  </section>
+
+  <section class="slide" id="s7">
+    <img class="logo" src="logo.png" alt="Logo">
+    <h2>Solicite una propuesta para su institución</h2>
+    <div class="domain">safetyhospitalaria.com</div>
+    <div class="next-step">Le enviamos la propuesta formal con el paquete y la inversión que platicamos hoy mismo.</div>
+    <div class="slide-num">7 / 7</div>
+  </section>
+
+</div>
+
+<button class="nav-btn" id="prev-btn" aria-label="Anterior">‹</button>
+<button class="nav-btn" id="next-btn" aria-label="Siguiente">›</button>
+<div class="progress" id="progress"></div>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let current = 0;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('progress').style.width = ((current + 1) / slides.length * 100) + '%';
+  }
+
+  function go(delta) {
+    current = Math.min(slides.length - 1, Math.max(0, current + delta));
+    render();
+  }
+
+  document.getElementById('prev-btn').addEventListener('click', () => go(-1));
+  document.getElementById('next-btn').addEventListener('click', () => go(1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+
+  let touchStartX = null;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (dx > 50) go(-1);
+    if (dx < -50) go(1);
+    touchStartX = null;
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
