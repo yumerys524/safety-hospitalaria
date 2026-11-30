@@ -63,6 +63,28 @@
 
   .loading, .empty-state{text-align:center; padding:60px 20px; color:#5a6b80;}
 
+  .tabs{display:flex; gap:4px; margin-bottom:20px; border-bottom:2px solid var(--tan);}
+  .tab-btn{background:none; border:none; padding:10px 18px; font-size:14px; font-weight:700; color:#5a6b80; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; font-family:inherit;}
+  .tab-btn.active{color:var(--navy); border-bottom-color:var(--red);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  .script-doc{background:#fff; border-radius:10px; box-shadow:0 2px 8px rgba(16,42,67,0.08); padding:32px; max-width:860px;}
+  .script-doc h2{font-size:19px; color:var(--navy); margin:30px 0 6px;}
+  .script-doc h2:first-child{margin-top:0;}
+  .script-doc .step-badge{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--red); color:#fff; font-size:12px; margin-right:8px;}
+  .script-doc .step-meta{font-size:12.5px; color:#5a6b80; margin:0 0 10px;}
+  .script-doc .goal{font-size:13px; color:#5a6b80; font-style:italic; border-left:3px solid var(--tan); padding-left:12px; margin:0 0 14px;}
+  .script-doc .say{background:var(--cream); border-left:4px solid var(--red); border-radius:8px; padding:14px 18px; margin:0 0 14px; font-size:15px;}
+  .script-doc .say .say-label{display:block; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:6px;}
+  .script-doc ol, .script-doc ul{padding-left:20px; margin:0 0 14px;}
+  .script-doc li{margin-bottom:8px;}
+  .script-doc table{margin:0 0 14px;}
+  .script-doc details{background:var(--cream); border-radius:8px; margin-bottom:10px; padding:0; overflow:hidden;}
+  .script-doc details summary{cursor:pointer; padding:12px 16px; font-weight:700; font-size:14px; color:var(--navy);}
+  .script-doc details .objection-body{padding:0 16px 14px;}
+  .script-doc hr{border:none; border-top:1px solid var(--tan); margin:24px 0;}
+
   @media (max-width:760px){
     table, thead, tbody, th, td, tr{display:block;}
     thead{display:none;}
@@ -126,9 +148,211 @@
   </header>
 
   <div class="wrap">
-    <div class="stats-row" id="stats-row"></div>
-    <div id="leads-container">
-      <div class="loading">Cargando leads...</div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="leads-tab">Leads</button>
+      <button class="tab-btn" data-tab="script-tab">Guion de ventas</button>
+    </div>
+
+    <div id="leads-tab" class="tab-panel active">
+      <div class="stats-row" id="stats-row"></div>
+      <div id="leads-container">
+        <div class="loading">Cargando leads...</div>
+      </div>
+    </div>
+
+    <div id="script-tab" class="tab-panel">
+      <div class="script-doc">
+        <p style="font-size:12px; color:#5a6b80; margin:0 0 20px;">Uso interno del equipo de ventas.</p>
+
+        <h2>Antes de la llamada</h2>
+        <p style="margin:0 0 20px;">Revisa en el CRM (pestaña Leads) los datos que el lead ya dejó en el formulario: nombre, institución, tamaño del equipo. Entra con esa información ya en mente — no se la vuelvas a preguntar como si no supieras nada.</p>
+
+        <hr>
+
+        <h2><span class="step-badge">1</span>Apertura</h2>
+        <p class="step-meta">Primeros 2 minutos</p>
+        <p class="goal">Objetivo: generar rapport, confirmar que es buen momento, y encuadrar la llamada.</p>
+        <div class="say"><span class="say-label">Decir</span>"Hola [nombre], soy [tu nombre], del equipo de Seguridad y Safety Hospitalaria. Gracias por agendar el tiempo hoy. Antes de empezar, ¿tienes unos 15-20 minutos ahora mismo, o prefieres que ajustemos?"</div>
+        <p style="font-size:13px; color:#5a6b80; margin:0 0 8px;">Si confirma tiempo, continúa:</p>
+        <div class="say"><span class="say-label">Decir</span>"Perfecto. Para aprovechar bien el tiempo, me gustaría primero entender un poco la situación de su institución — qué los llevó a buscar algo como esto — y después te cuento cómo funciona el programa y vemos si tiene sentido para ustedes. ¿Te parece?"</div>
+
+        <h2><span class="step-badge">2</span>Descubrimiento</h2>
+        <p class="step-meta">5–7 minutos</p>
+        <p class="goal">Objetivo: entender el dolor real antes de presentar nada. No vendas todavía.</p>
+        <p style="font-size:13.5px; margin:0 0 8px;">Preguntas clave (elige 3–4 según fluya la conversación, no las leas todas como un cuestionario):</p>
+        <ul>
+          <li>"¿Qué fue lo que los hizo buscar capacitación en seguridad justo ahora?"</li>
+          <li>"¿Han tenido algún incidente reciente — robo de bebés, violencia en urgencias, fuga de pacientes, algo así — que los puso a pensar en esto?"</li>
+          <li>"¿Cómo está entrenado su equipo de seguridad hoy en día? ¿Han tenido alguna capacitación formal antes?"</li>
+          <li>"¿Cuántas personas conformarían el equipo que recibiría la capacitación?" <em>(si no lo sabes ya del CRM)</em></li>
+          <li>"¿Quién más además de ti estaría involucrado en esta decisión?"</li>
+        </ul>
+        <p style="font-size:13px; color:#5a6b80;">💡 Escucha más de lo que hablas. Toma nota mental (o en el CRM después) de la razón específica que mencionen — la vas a usar en el cierre.</p>
+
+        <h2><span class="step-badge">3</span>Presentación del programa</h2>
+        <p class="step-meta">5–8 minutos</p>
+        <p class="goal">Objetivo: conectar lo que acabas de escuchar con el programa, sin soltar un monólogo genérico.</p>
+        <div class="say"><span class="say-label">Decir</span>"Con lo que me cuentas, tiene mucho sentido. Déjame explicarte cómo funciona el programa, y vas a ver por qué fue diseñado pensando justo en situaciones como la que me describes."</div>
+        <p style="font-size:13.5px; margin:14px 0 8px;">Puntos a cubrir (en este orden, conectando con el dolor que mencionaron):</p>
+        <ol>
+          <li><strong>Qué es:</strong> "Es un programa institucional de 9 semanas, con 18 clases en vivo — dos veces por semana — 100% en español."</li>
+          <li><strong>Por qué es distinto:</strong> "No es un curso genérico de seguridad comercial. Los protocolos que enseñamos son los mismos que se usan en hospitales acreditados de Estados Unidos, adaptados a la realidad de instituciones en Latinoamérica."</li>
+          <li><strong>Quién lo enseña:</strong> "El instructor es Israel Peña. Tiene una combinación poco común: gestiona la seguridad física de un hospital de Estados Unidos, y además es Oficial Adjunto del Sheriff — así que entiende tanto el protocolo interno del hospital como la coordinación real con las fuerzas del orden."</li>
+          <li><strong>Formato:</strong> "No es un curso pregrabado. Las clases son en vivo, con ejercicios prácticos, casos reales y espacio para preguntas directas al instructor, todo dentro de nuestra comunidad en Skool."</li>
+          <li><strong>Qué se llevan:</strong> "Al final, cada participante recibe un certificado, y durante el programa tienen acceso a una comunidad privada para resolver dudas."</li>
+        </ol>
+        <p style="font-size:13px; color:#5a6b80;">🎥 Si usaste el video de la página o lo mencionaste antes, puedes decir: <em>"Como viste en el video, esto no es teoría — son situaciones reales que su equipo va a enfrentar."</em></p>
+
+        <h2>Casos prácticos adaptados a la institución</h2>
+        <p class="goal">Úsalos para hacer tangible el valor del programa durante la presentación o al responder "¿esto realmente nos sirve a nosotros?". Elige el que más se parezca al dolor que mencionó el lead en el descubrimiento. Israel adapta el ejercicio real a los planos, turnos y personal del cliente durante la sesión de diagnóstico de riesgos (paquetes Hospital y Red Hospitalaria).</p>
+
+        <details open>
+          <summary>Maternidad — intento de sustracción de recién nacido</summary>
+          <div class="objection-body">
+            <p style="font-size:13.5px; margin:0 0 10px;"><strong>Escenario:</strong> Una persona sin identificación visible ingresa al área de maternidad vistiendo ropa similar al uniforme de enfermería, aprovechando el cambio de turno. Se acerca a una cuna, carga al bebé y se dirige hacia una salida secundaria poco vigilada.</p>
+            <p style="font-size:12.5px; font-weight:700; margin:0 0 6px;">Lo que el equipo practica en la clase en vivo:</p>
+            <ol style="margin:0;">
+              <li><strong>Identificación temprana</strong> — reconocer banderas rojas: ausencia de gafete, comportamiento evasivo, desconocimiento del protocolo de la unidad.</li>
+              <li><strong>Activación del código</strong> (código Pink/Rosa u homólogo institucional) — quién lo activa, en cuánto tiempo, y quién recibe la alerta primero.</li>
+              <li><strong>Bloqueo de salidas</strong> — qué personal cubre cuáles puntos de salida en los primeros 90 segundos, sin necesidad de confrontación física.</li>
+              <li><strong>Coordinación con el oficial de turno</strong> — cómo se comunica el personal clínico (que no es seguridad) con el equipo de seguridad sin generar pánico visible a otros pacientes.</li>
+              <li><strong>Debrief post-incidente</strong> — qué se documenta y cómo se reporta a dirección.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>Urgencias — violencia de un acompañante o paciente</summary>
+          <div class="objection-body">
+            <p style="font-size:13.5px; margin:0 0 10px;"><strong>Escenario:</strong> Un acompañante, frustrado por el tiempo de espera o un diagnóstico, levanta la voz, empuja a una enfermera y amenaza con volver "con alguien más". Hay otros pacientes y familiares cerca, en un espacio reducido.</p>
+            <p style="font-size:12.5px; font-weight:700; margin:0 0 6px;">Lo que el equipo practica en la clase en vivo:</p>
+            <ol style="margin:0;">
+              <li><strong>Desescalada verbal</strong> — frases y postura corporal que bajan la tensión sin detonar una reacción violenta.</li>
+              <li><strong>Posicionamiento del personal de seguridad</strong> — cómo acercarse sin bloquear la salida del agresor ni acorralarlo.</li>
+              <li><strong>Protección del resto de la sala</strong> — cómo mover discretamente a otros pacientes y personal fuera de la línea de riesgo.</li>
+              <li><strong>Decisión de escalar</strong> — en qué punto exacto se llama a la policía local, y quién toma esa decisión.</li>
+              <li><strong>Documentación legal</strong> — qué registrar para proteger al hospital ante una posible demanda.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>Psiquiatría / urgencias — fuga de paciente</summary>
+          <div class="objection-body">
+            <p style="font-size:13.5px; margin:0 0 10px;"><strong>Escenario:</strong> Un paciente en crisis, bajo observación, aprovecha un descuido durante un cambio de turno o traslado y sale del área restringida hacia zonas comunes del hospital, con riesgo para sí mismo y para terceros.</p>
+            <p style="font-size:12.5px; font-weight:700; margin:0 0 6px;">Lo que el equipo practica en la clase en vivo:</p>
+            <ol style="margin:0;">
+              <li><strong>Protocolo de código de fuga</strong> — activación inmediata y descripción estandarizada del paciente al resto del personal.</li>
+              <li><strong>Control de accesos</strong> — qué puertas y elevadores se bloquean primero según el plano real del edificio.</li>
+              <li><strong>Abordaje de bajo riesgo</strong> — cómo el personal de seguridad contiene sin usar fuerza innecesaria, priorizando la condición clínica del paciente.</li>
+              <li><strong>Coordinación con el equipo clínico</strong> — quién reevalúa al paciente apenas es ubicado, y quién informa a la familia.</li>
+              <li><strong>Prevención a futuro</strong> — qué cambia en el protocolo de la unidad después del incidente.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>Entrada principal — amenaza con arma</summary>
+          <div class="objection-body">
+            <p style="font-size:13.5px; margin:0 0 10px;"><strong>Escenario:</strong> Una persona ingresa por la entrada principal mostrando un arma, exigiendo ver a un paciente o a un familiar. El área de recepción está llena de público.</p>
+            <p style="font-size:12.5px; font-weight:700; margin:0 0 6px;">Lo que el equipo practica en la clase en vivo:</p>
+            <ol style="margin:0;">
+              <li><strong>Código de arma activa</strong> (lockdown) — cómo se anuncia sin generar pánico masivo ni alertar al agresor de inmediato.</li>
+              <li><strong>Evacuación y resguardo</strong> — diferencia entre correr, esconderse y confrontar (run-hide-fight), aplicado al layout específico del hospital.</li>
+              <li><strong>Comunicación con autoridades</strong> — qué información exacta se da al 911 o equivalente, y quién es el punto de contacto con la policía al llegar.</li>
+              <li><strong>Rol del personal no armado</strong> — qué hace el personal clínico y administrativo mientras seguridad contiene la situación.</li>
+              <li><strong>Reunificación y conteo</strong> — cómo se verifica que todo el personal y pacientes estén a salvo después del incidente.</li>
+            </ol>
+          </div>
+        </details>
+
+        <h2><span class="step-badge">4</span>Paquetes y precio</h2>
+        <p class="step-meta">3–5 minutos</p>
+        <p class="goal">Objetivo: presentar el paquete que corresponde a SU tamaño de equipo, no los 4 de un tirón.</p>
+        <div class="say"><span class="say-label">Decir</span>"Según lo que me cuentas, el paquete que más te conviene es [nombre del paquete]."</div>
+        <p style="font-size:13.5px; margin:14px 0 8px;">Guía de paquetes — usa solo el que aplica; no abrumes con los 4:</p>
+        <table>
+          <thead><tr><th>Paquete</th><th>Tamaño</th><th>Inversión</th><th>Incluye además</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Clínica</strong></td><td>Hasta 10 participantes</td><td>$3,000 – $4,000</td><td>Programa completo, grabaciones, comunidad, certificado</td></tr>
+            <tr style="background:#f3e4e1;"><td><strong>Hospital</strong> ★ más solicitado</td><td>Hasta 25 participantes</td><td>$4,500 – $6,000</td><td>Todo lo anterior + diagnóstico de riesgos con la dirección + reporte de asistencia y avance</td></tr>
+            <tr><td><strong>Red Hospitalaria</strong></td><td>Hasta 50 participantes, varias sedes</td><td>$6,500 – $8,000</td><td>Todo lo anterior + asesoría 1:1 con Israel para la dirección de seguridad + casos prácticos adaptados a su institución</td></tr>
+            <tr><td><strong>Empresa de Seguridad</strong></td><td>Personal propio, cualquier cantidad</td><td>Cotización según cantidad de oficiales</td><td>Certificado por oficial, listo para presentar en licitaciones</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13.5px; margin:0 0 10px;">Si preguntan por más de 50 participantes o varias instituciones:</p>
+        <div class="say"><span class="say-label">Decir</span>"Eso lo manejamos como cotización a la medida — se lo preparamos después de esta llamada."</div>
+        <p style="font-size:13.5px; margin:0 0 8px;">Da el número con seguridad, sin tartamudear ni sonar como si estuvieras adivinando:</p>
+        <div class="say"><span class="say-label">Decir</span>"La inversión para el paquete [X] está entre $[rango]. Esto varía un poco según el número exacto de participantes y si necesitan algo adicional, pero ese es el rango en el que te vas a mover."</div>
+
+        <h2><span class="step-badge">5</span>Manejo de objeciones</h2>
+        <p class="goal">Haz clic en cada objeción para ver la respuesta.</p>
+
+        <details>
+          <summary>"Está muy caro" / "No tenemos presupuesto ahora"</summary>
+          <div class="objection-body">
+            <div class="say"><span class="say-label">Decir</span>"Entiendo, es una inversión real. Te pregunto algo: ¿qué les costaría a ustedes un incidente mal manejado — un robo de bebé, una agresión en urgencias que termine en demanda? La mayoría de las instituciones con las que hablamos, cuando hacen esa cuenta, ven que el costo de NO estar preparados es mucho mayor que el del programa."</div>
+            <p style="font-size:13px; margin:10px 0 6px;">Si insisten en presupuesto:</p>
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"¿Te sirve que te mandemos la propuesta por escrito para que la presentes a quien aprueba el presupuesto? Así no tienes que decidir tú solo en este momento."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"Necesito pensarlo" / "Tengo que consultarlo con mi equipo"</summary>
+          <div class="objection-body">
+            <div class="say"><span class="say-label">Decir</span>"Totalmente, tiene sentido. ¿Qué información necesitarías tener a la mano para esa conversación? Te la preparo ahora mismo para que no tengas que adivinar nada."</div>
+            <p style="font-size:12.5px; color:#5a6b80; margin:0;">⚠️ Nunca dejes la llamada sin un siguiente paso concreto (fecha de seguimiento, o la propuesta enviada con fecha de respuesta).</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Por qué no contratamos a alguien local más barato?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Claro que existen opciones más económicas, y cada quien decide qué le sirve. La diferencia aquí es que no estás pagando por un instructor cualquiera — estás pagando por protocolos probados en hospitales acreditados de Estados Unidos, y por alguien que además tiene la perspectiva de las fuerzas del orden, que es la combinación que normalmente ningún instructor local tiene."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Esto reemplaza a nuestra empresa de seguridad contratada?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"No, al contrario — esto complementa a tu equipo de seguridad actual, sea interno o contratado. Lo que hace es profesionalizarlos con protocolos específicos de hospitales, que normalmente no vienen incluidos en la capacitación general de seguridad comercial."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Es legal / está certificado oficialmente?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Es un programa de capacitación complementaria — no reemplaza ni otorga una licencia estatal, si es que su país o estado requiere alguna para el rol de seguridad. Lo que sí garantiza es que su equipo aprenda protocolos reales, probados, con un certificado de finalización del programa."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Cuándo empieza el próximo grupo?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Eso lo coordinamos directamente contigo una vez que confirmes el paquete — trabajamos las fechas según la disponibilidad de tu equipo."</div>
+          </div>
+        </details>
+
+        <h2><span class="step-badge">6</span>Cierre</h2>
+        <p class="goal">Objetivo: siempre terminar con un siguiente paso claro y una fecha.</p>
+        <p style="font-size:13.5px; font-weight:700; margin:0 0 8px;">Si está listo para avanzar:</p>
+        <div class="say" style="background:#e7f0e5; border-left-color:#3f6b3f;"><span class="say-label" style="color:#3f6b3f;">Decir</span>"Perfecto, entonces lo que hacemos es: te mando la propuesta formal por escrito hoy mismo con el paquete [X] y la inversión que platicamos. ¿A qué correo te la envío? Y en cuanto la tengas, me avisas y coordinamos el primer pago para reservar su lugar en el próximo grupo."</div>
+        <p style="font-size:13.5px; font-weight:700; margin:14px 0 8px;">Si necesita más tiempo:</p>
+        <div class="say" style="background:#e7f0e5; border-left-color:#3f6b3f;"><span class="say-label" style="color:#3f6b3f;">Decir</span>"Sin problema. Te mando la propuesta por escrito de todas formas, para que la tengas a la mano. ¿Te parece si agendamos una llamada de seguimiento para el [día específico, no 'la próxima semana' en genérico]?"</div>
+        <p style="font-size:13.5px; font-weight:700; margin:14px 0 8px;">Nunca termines la llamada sin:</p>
+        <ol>
+          <li>Un siguiente paso específico (propuesta enviada, fecha de pago, fecha de seguimiento).</li>
+          <li>Registrar en el CRM el estado actualizado del lead y una nota de lo que se conversó.</li>
+        </ol>
+
+        <h2>Recordatorios rápidos</h2>
+        <ul>
+          <li>🚫 Nunca prometas resultados ("garantizamos que no van a tener incidentes") — el programa prepara, no garantiza.</li>
+          <li>🚫 No inventes testimonios ni cifras de instituciones anteriores si no te las han dado explícitamente.</li>
+          <li>🗣️ Usa lenguaje neutro en género cuando hables del equipo del lead ("su personal", "quienes conforman el equipo") salvo que la persona use un género específico primero.</li>
+          <li>❓ Si la llamada se complica o hay una pregunta que no sabes responder, nunca improvises un dato técnico — di "eso te lo confirmo con Israel y te escribo" y anótalo en el CRM.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>
@@ -145,6 +369,15 @@
   const statsRow = document.getElementById('stats-row');
   const userLabel = document.getElementById('user-label');
   const logoutBtn = document.getElementById('logout-btn');
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
 
   function statusClass(status) {
     return 'status-' + status.replace(/\s+/g, '-');
