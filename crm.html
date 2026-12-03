@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM — Seguridad y Safety Hospitalaria</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#102a43; --navy2:#163a59; --red:#245c89; --red2:#1b466b;
+    --cream:#f5f7fa; --tan:#dce5ee; --ink:#26384a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Inter',sans-serif; background:var(--cream); color:var(--ink);}
+  .wrap{max-width:1200px; margin:0 auto; padding:24px;}
+
+  header{background:var(--navy); color:#fff; padding:20px 0;}
+  header .wrap{display:flex; justify-content:space-between; align-items:center;}
+  header h1{font-size:18px; font-weight:800;}
+  header .user-info{font-size:14px; color:#cdd6e3; display:flex; align-items:center; gap:12px;}
+  header button{background:transparent; border:1px solid #91abc2; color:#fff; padding:6px 14px; border-radius:6px; font-size:13px; cursor:pointer;}
+  header button:hover{background:rgba(255,255,255,0.1);}
+
+  #login-screen{display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px;}
+  .login-box{background:#fff; border-radius:14px; box-shadow:0 8px 24px rgba(16,42,67,0.14); padding:40px; max-width:360px; width:100%;}
+  .login-box h2{font-size:20px; font-weight:800; color:var(--navy); margin-bottom:20px; text-align:center;}
+  .login-box label{display:block; font-size:13px; font-weight:700; color:var(--navy); margin-bottom:6px;}
+  .login-box .field{margin-bottom:16px;}
+  .login-box input{width:100%; padding:12px 14px; border:1.5px solid var(--tan); border-radius:8px; font-size:15px; font-family:inherit;}
+  .login-box button{width:100%; padding:14px; border:none; border-radius:8px; background:var(--red); color:#fff; font-weight:800; font-size:15px; cursor:pointer; margin-top:8px;}
+  .login-box button:hover{background:var(--red2);}
+  .login-error{color:#c0392b; font-size:13px; margin-top:10px; text-align:center;}
+  #login-error, #register-error{display:none;}
+  .toggle-link{text-align:center; margin-top:16px; font-size:13px;}
+  .toggle-link a{color:var(--red); text-decoration:underline; cursor:pointer;}
+
+  #app-screen{display:none;}
+
+  .stats-row{display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap;}
+  .stat-card{background:#fff; border-radius:10px; padding:16px 20px; box-shadow:0 2px 8px rgba(16,42,67,0.08); flex:1; min-width:140px;}
+  .stat-card .num{font-size:24px; font-weight:800; color:var(--navy);}
+  .stat-card .label{font-size:12px; color:#5a6b80; text-transform:uppercase; letter-spacing:0.5px;}
+
+  table{width:100%; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 2px 8px rgba(16,42,67,0.08); border-collapse:collapse;}
+  th{background:var(--tan); text-align:left; padding:12px 14px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:var(--navy);}
+  td{padding:12px 14px; border-top:1px solid #eef1f5; font-size:14px; vertical-align:top;}
+  tr:hover td{background:#fafbfc;}
+
+  select.status-select{padding:6px 10px; border-radius:6px; border:1.5px solid var(--tan); font-size:13px; font-family:inherit; background:#fff;}
+  textarea.notes-input{width:100%; min-height:50px; padding:8px; border:1.5px solid var(--tan); border-radius:6px; font-size:13px; font-family:inherit; resize:vertical;}
+  .save-btn{background:var(--red); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer; margin-top:6px;}
+  .save-btn:hover{background:var(--red2);}
+  .saved-badge{color:#2e7d32; font-size:12px; margin-left:8px; display:none;}
+
+  .status-nuevo{color:#1b466b; font-weight:700;}
+  .status-contactado{color:#b8860b; font-weight:700;}
+  .status-llamada-agendada{color:#2563eb; font-weight:700;}
+  .status-propuesta-enviada{color:#7c3aed; font-weight:700;}
+  .status-ganado{color:#15803d; font-weight:700;}
+  .status-perdido{color:#b91c1c; font-weight:700;}
+
+  .loading, .empty-state{text-align:center; padding:60px 20px; color:#5a6b80;}
+
+  .tabs{display:flex; gap:4px; margin-bottom:20px; border-bottom:2px solid var(--tan); flex-wrap:wrap;}
+  .tab-btn{background:none; border:none; padding:10px 18px; font-size:14px; font-weight:700; color:#5a6b80; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; font-family:inherit;}
+  .tab-btn.active{color:var(--navy); border-bottom-color:var(--red);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* ---- CRM v2: shared ---- */
+  .card{background:#fff; border-radius:10px; padding:20px 22px; box-shadow:0 2px 8px rgba(16,42,67,0.08);}
+  .btn{display:inline-block; border:none; border-radius:8px; padding:10px 18px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; text-decoration:none;}
+  .btn-primary{background:var(--red); color:#fff;}
+  .btn-primary:hover{background:var(--red2);}
+  .btn-secondary{background:#fff; color:var(--navy); border:1.5px solid var(--tan);}
+  .btn-secondary:hover{background:var(--cream);}
+  .btn-ghost{background:none; color:var(--red); padding:6px 10px; font-size:13px;}
+  .btn-danger{background:#b91c1c; color:#fff;}
+  .btn:disabled{opacity:0.6; cursor:not-allowed;}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .field-row.single{grid-template-columns:1fr;}
+  .field label{display:block; font-size:12.5px; font-weight:700; color:var(--navy); margin-bottom:5px;}
+  .field input, .field select, .field textarea{width:100%; padding:10px 12px; border:1.5px solid var(--tan); border-radius:7px; font-size:14px; font-family:inherit; background:#fff;}
+  .field textarea{resize:vertical; min-height:60px;}
+  .hint{font-size:12px; color:#5a6b80; margin-top:4px;}
+  .pill{display:inline-block; padding:3px 10px; border-radius:999px; font-size:11.5px; font-weight:700;}
+  .pill-nuevo{background:#dbeafe; color:#1b466b;}
+  .pill-contactado{background:#fef3c7; color:#92620a;}
+  .pill-llamada-agendada{background:#dbeafe; color:#1d4ed8;}
+  .pill-propuesta-enviada{background:#ede9fe; color:#6d28d9;}
+  .pill-ganado{background:#dcfce7; color:#15803d;}
+  .pill-perdido{background:#fee2e2; color:#b91c1c;}
+  .pill-active{background:#dcfce7; color:#15803d;}
+  .pill-inactive{background:#f1f1f1; color:#777;}
+  .pill-overdue{background:#fee2e2; color:#b91c1c;}
+
+  /* Mi jornada */
+  .summary-grid{display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap;}
+  .summary-grid .stat-card{cursor:default;}
+  .task-group{margin-bottom:28px;}
+  .task-group h3{font-size:14px; color:var(--navy); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px;}
+  .task-group h3 .count{background:var(--tan); color:var(--navy); border-radius:999px; padding:1px 9px; font-size:12px; margin-left:6px;}
+  .task-item{background:#fff; border-radius:10px; box-shadow:0 2px 8px rgba(16,42,67,0.08); padding:14px 18px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;}
+  .task-item.overdue{border-left:4px solid #b91c1c;}
+  .task-item .task-main{flex:1; min-width:200px;}
+  .task-item .task-contact{font-weight:700; color:var(--navy); font-size:14.5px;}
+  .task-item .task-action{font-size:13px; color:#5a6b80;}
+  .task-item .task-due{font-size:12.5px; color:#5a6b80; margin-top:2px;}
+
+  /* Leads: toolbar + views */
+  .leads-toolbar{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap;}
+  .view-toggle{display:flex; gap:4px; background:var(--tan); border-radius:8px; padding:3px;}
+  .view-toggle button{background:none; border:none; padding:7px 14px; font-size:13px; font-weight:700; color:#5a6b80; border-radius:6px; cursor:pointer; font-family:inherit;}
+  .view-toggle button.active{background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(16,42,67,0.15);}
+  .filters-bar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;}
+  .filters-bar input, .filters-bar select{padding:8px 12px; border:1.5px solid var(--tan); border-radius:7px; font-size:13px; font-family:inherit; background:#fff;}
+
+  .board{display:flex; gap:14px; overflow-x:auto; padding-bottom:8px;}
+  .board-col{background:#eef1f6; border-radius:10px; padding:12px; min-width:230px; flex:1;}
+  .board-col h4{font-size:12.5px; color:var(--navy); text-transform:uppercase; letter-spacing:0.4px; margin-bottom:10px; display:flex; justify-content:space-between; cursor:pointer;}
+  .board-card{background:#fff; border-radius:8px; padding:12px; margin-bottom:8px; box-shadow:0 1px 4px rgba(16,42,67,0.1); cursor:grab;}
+  .board-card:active{cursor:grabbing;}
+  .board-card .name{font-weight:700; font-size:13.5px; color:var(--navy);}
+  .board-card .org{font-size:12px; color:#5a6b80; margin-top:2px;}
+  .board-card .owner{font-size:11px; color:#5a6b80; margin-top:6px;}
+  .board-col.drag-over{background:#dce5ee;}
+
+  /* Lead ficha modal */
+  .modal-overlay{position:fixed; inset:0; background:rgba(16,42,67,0.5); display:none; align-items:flex-start; justify-content:center; padding:30px 16px; overflow-y:auto; z-index:50;}
+  .modal-overlay.open{display:flex;}
+  .modal-box{background:#fff; border-radius:14px; max-width:640px; width:100%; padding:28px; margin-bottom:30px;}
+  .modal-box h3{font-size:18px; color:var(--navy); margin-bottom:16px;}
+  .modal-close{float:right; background:none; border:none; font-size:20px; cursor:pointer; color:#5a6b80;}
+  .lead-top-info{background:var(--cream); border-radius:10px; padding:14px 16px; margin-bottom:16px; font-size:13.5px;}
+  .lead-top-info div{margin-bottom:4px;}
+  .history-item{border-left:3px solid var(--tan); padding:8px 0 8px 12px; margin-bottom:8px; font-size:13px;}
+  .history-item .meta{color:#5a6b80; font-size:11.5px; margin-top:2px;}
+
+  .admin-table{width:100%; border-collapse:collapse;}
+  .admin-table th{background:var(--tan); text-align:left; padding:10px 12px; font-size:11.5px; text-transform:uppercase; color:var(--navy);}
+  .admin-table td{padding:10px 12px; border-top:1px solid #eef1f5; font-size:13.5px;}
+
+  @media (max-width:760px){
+    .field-row{grid-template-columns:1fr;}
+    .board{flex-direction:column;}
+    .summary-grid{flex-direction:column;}
+  }
+
+  .script-doc{background:#fff; border-radius:10px; box-shadow:0 2px 8px rgba(16,42,67,0.08); padding:32px; max-width:860px;}
+  .script-doc h2{font-size:19px; color:var(--navy); margin:30px 0 6px;}
+  .script-doc h2:first-child{margin-top:0;}
+  .script-doc .step-badge{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--red); color:#fff; font-size:12px; margin-right:8px;}
+  .script-doc .step-meta{font-size:12.5px; color:#5a6b80; margin:0 0 10px;}
+  .script-doc .goal{font-size:13px; color:#5a6b80; font-style:italic; border-left:3px solid var(--tan); padding-left:12px; margin:0 0 14px;}
+  .script-doc .say{background:var(--cream); border-left:4px solid var(--red); border-radius:8px; padding:14px 18px; margin:0 0 14px; font-size:15px;}
+  .script-doc .say .say-label{display:block; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:6px;}
+  .script-doc ol, .script-doc ul{padding-left:20px; margin:0 0 14px;}
+  .script-doc li{margin-bottom:8px;}
+  .script-doc table{margin:0 0 14px;}
+  .script-doc details{background:var(--cream); border-radius:8px; margin-bottom:10px; padding:0; overflow:hidden;}
+  .script-doc details summary{cursor:pointer; padding:12px 16px; font-weight:700; font-size:14px; color:var(--navy);}
+  .script-doc details .objection-body{padding:0 16px 14px;}
+  .script-doc hr{border:none; border-top:1px solid var(--tan); margin:24px 0;}
+
+  @media (max-width:760px){
+    table, thead, tbody, th, td, tr{display:block;}
+    thead{display:none;}
+    tr{background:#fff; margin-bottom:12px; border-radius:10px; box-shadow:0 2px 8px rgba(16,42,67,0.08); padding:12px;}
+    td{border:none; padding:6px 0;}
+    td::before{content:attr(data-label); font-weight:700; color:var(--navy); display:block; font-size:11px; text-transform:uppercase;}
+  }
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-box">
+    <h2>Panel de administración</h2>
+    <form id="login-form">
+      <div class="field">
+        <label for="login-email">Correo electrónico</label>
+        <input type="email" id="login-email" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="login-password">Contraseña</label>
+        <input type="password" id="login-password" required autocomplete="current-password">
+      </div>
+      <button type="submit">Entrar</button>
+      <div class="login-error" id="login-error">Correo o contraseña incorrectos.</div>
+    </form>
+    <p class="toggle-link"><a href="#" id="show-register">¿No tienes cuenta? Regístrate con tu código de invitación</a></p>
+  </div>
+
+  <div class="login-box" id="register-box" style="display:none;">
+    <h2>Crear cuenta</h2>
+    <form id="register-form">
+      <div class="field">
+        <label for="register-email">Correo electrónico</label>
+        <input type="email" id="register-email" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="register-password">Contraseña (mínimo 8 caracteres)</label>
+        <input type="password" id="register-password" required minlength="8" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="register-invite">Código de invitación</label>
+        <input type="text" id="register-invite" required autocomplete="off">
+      </div>
+      <button type="submit">Crear cuenta</button>
+      <div class="login-error" id="register-error"></div>
+    </form>
+    <p class="toggle-link"><a href="#" id="show-login">Ya tengo cuenta, iniciar sesión</a></p>
+  </div>
+</div>
+
+<div id="app-screen">
+  <header>
+    <div class="wrap">
+      <h1>Seguridad y Safety Hospitalaria — CRM</h1>
+      <div class="user-info">
+        <span id="user-label"></span>
+        <button id="logout-btn">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="day-tab">Mi jornada</button>
+      <button class="tab-btn" data-tab="leads-tab">Leads</button>
+      <button class="tab-btn" data-tab="script-tab">Guion de ventas</button>
+      <button class="tab-btn" data-tab="presentation-tab">Presentación</button>
+      <button class="tab-btn" data-tab="admin-tab" id="admin-tab-btn" style="display:none;">Administración</button>
+    </div>
+
+    <!-- ===== Mi jornada ===== -->
+    <div id="day-tab" class="tab-panel active">
+      <div class="summary-grid" id="summary-grid"></div>
+      <div id="day-container"><div class="loading">Cargando tu jornada...</div></div>
+    </div>
+
+    <!-- ===== Leads ===== -->
+    <div id="leads-tab" class="tab-panel">
+      <div class="leads-toolbar">
+        <button class="btn btn-primary" id="new-lead-btn">+ Registrar lead</button>
+        <div class="view-toggle">
+          <button class="active" data-view="list">Lista</button>
+          <button data-view="board">Tablero</button>
+        </div>
+      </div>
+      <div class="filters-bar">
+        <input type="text" id="lead-search" placeholder="Buscar por nombre, institución, teléfono o correo...">
+        <select id="filter-status"><option value="">Todas las etapas</option></select>
+        <select id="filter-owner" style="display:none;"><option value="">Todos los responsables</option></select>
+      </div>
+      <div class="stats-row" id="stats-row"></div>
+      <div id="leads-container">
+        <div class="loading">Cargando leads...</div>
+      </div>
+    </div>
+
+    <!-- ===== Administración ===== -->
+    <div id="admin-tab" class="tab-panel">
+      <div class="card" style="margin-bottom:20px;">
+        <h3 style="font-size:16px; color:var(--navy); margin-bottom:14px;">Invitar nuevo usuario</h3>
+        <form id="invite-form" class="field-row">
+          <div class="field"><label>Correo</label><input type="email" id="invite-email" required></div>
+          <div class="field"><label>Contraseña temporal</label><input type="password" id="invite-password" minlength="8" required></div>
+          <div class="field"><label>Rol</label><select id="invite-role"><option value="closer">Asesor comercial</option><option value="admin">Administrador</option></select></div>
+          <div class="field" style="align-self:end;"><button type="submit" class="btn btn-primary" style="width:100%;">Invitar</button></div>
+        </form>
+        <div class="hint" id="invite-feedback"></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <table class="admin-table">
+          <thead><tr><th>Correo</th><th>Rol</th><th>Estado</th><th>Desde</th><th>Acciones</th></tr></thead>
+          <tbody id="users-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="presentation-tab" class="tab-panel">
+      <div class="card" style="max-width:960px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+        <div>
+          <strong style="color:var(--navy); font-size:15px;">Presentación en slides (para compartir pantalla)</strong>
+          <p style="margin:4px 0 0; font-size:13px; color:#5a6b80;">7 diapositivas navegables con ← →. Úsala en el paso 3 del guion (Presentación del programa). También existe la versión larga de una sola página en <a href="/presentacion.html" target="_blank" rel="noopener" style="color:var(--red);">/presentacion.html</a> para enviar por link.</p>
+        </div>
+        <a href="/presentacion-slides.html" target="_blank" rel="noopener" class="save-btn" style="text-decoration:none; display:inline-block;">Abrir en pestaña nueva ↗</a>
+      </div>
+      <div class="card" style="max-width:960px; padding:0; overflow:hidden;">
+        <iframe src="/presentacion-slides.html" title="Presentación en slides" style="width:100%; height:75vh; min-height:560px; border:none; display:block;"></iframe>
+      </div>
+    </div>
+
+    <div id="script-tab" class="tab-panel">
+      <div class="script-doc">
+        <p style="font-size:12px; color:#5a6b80; margin:0 0 20px;">Uso interno del equipo de ventas.</p>
+
+        <h2>Antes de la llamada</h2>
+        <p style="margin:0 0 20px;">Revisa en el CRM (pestaña Leads) los datos que el lead ya dejó en el formulario: nombre, institución, tamaño del equipo. Entra con esa información ya en mente — no se la vuelvas a preguntar como si no supieras nada.</p>
+
+        <hr>
+
+        <h2><span class="step-badge">1</span>Apertura</h2>
+        <p class="step-meta">Primeros 2 minutos</p>
+        <p class="goal">Objetivo: generar rapport, confirmar que es buen momento, y encuadrar la llamada.</p>
+        <div class="say"><span class="say-label">Decir</span>"Hola [nombre], soy [tu nombre], del equipo de Seguridad y Safety Hospitalaria. Gracias por agendar el tiempo hoy. Antes de empezar, ¿tienes unos 15-20 minutos ahora mismo, o prefieres que ajustemos?"</div>
+        <p style="font-size:13px; color:#5a6b80; margin:0 0 8px;">Si confirma tiempo, continúa:</p>
+        <div class="say"><span class="say-label">Decir</span>"Perfecto. Para aprovechar bien el tiempo, me gustaría primero entender un poco la situación de su institución — qué los llevó a buscar algo como esto — y después te cuento cómo funciona el programa y vemos si tiene sentido para ustedes. ¿Te parece?"</div>
+
+        <h2><span class="step-badge">2</span>Descubrimiento</h2>
+        <p class="step-meta">5–7 minutos</p>
+        <p class="goal">Objetivo: entender el dolor real antes de presentar nada. No vendas todavía.</p>
+        <p style="font-size:13.5px; margin:0 0 8px;">Preguntas clave (elige 3–4 según fluya la conversación, no las leas todas como un cuestionario):</p>
+        <ul>
+          <li>"¿Qué fue lo que los hizo buscar capacitación en seguridad justo ahora?"</li>
+          <li>"¿Han tenido algún incidente reciente — robo de bebés, violencia en urgencias, fuga de pacientes, algo así — que los puso a pensar en esto?"</li>
+          <li>"¿Cómo está entrenado su equipo de seguridad hoy en día? ¿Han tenido alguna capacitación formal antes?"</li>
+          <li>"¿Cuántas personas conformarían el equipo que recibiría la capacitación?" <em>(si no lo sabes ya del CRM)</em></li>
+          <li>"¿Quién más además de ti estaría involucrado en esta decisión?"</li>
+        </ul>
+        <p style="font-size:13px; color:#5a6b80;">💡 Escucha más de lo que hablas. Toma nota mental (o en el CRM después) de la razón específica que mencionen — la vas a usar en el cierre.</p>
+
+        <h2><span class="step-badge">3</span>Presentación del programa</h2>
+        <p class="step-meta">5–8 minutos</p>
+        <p class="goal">Objetivo: conectar lo que acabas de escuchar con el programa, sin soltar un monólogo genérico.</p>
+        <div class="say"><span class="say-label">Decir</span>"Con lo que me cuentas, tiene mucho sentido. Déjame explicarte cómo funciona el programa, y vas a ver por qué fue diseñado pensando justo en situaciones como la que me describes."</div>
+        <p style="font-size:13.5px; margin:14px 0 8px;">Puntos a cubrir (en este orden, conectando con el dolor que mencionaron):</p>
+        <ol>
+          <li><strong>Qué es:</strong> "Es un programa institucional de 9 semanas, con 18 clases en vivo — dos veces por semana — 100% en español."</li>
+          <li><strong>Por qué es distinto:</strong> "No es un curso genérico de seguridad comercial. Los protocolos que enseñamos son los mismos que se usan en hospitales acreditados de Estados Unidos, adaptados a la realidad de instituciones en Latinoamérica."</li>
+          <li><strong>Quién lo enseña:</strong> "El instructor es Israel Peña. Tiene una combinación poco común: gestiona la seguridad física de un hospital de Estados Unidos, y además es Oficial Adjunto del Sheriff — así que entiende tanto el protocolo interno del hospital como la coordinación real con las fuerzas del orden."</li>
+          <li><strong>Formato:</strong> "Las 18 clases son en vivo, con ejercicios prácticos, casos reales y espacio para preguntas directas al instructor. Además, dentro de nuestra comunidad en Skool tienen acceso a 9 clases grabadas adicionales para repasar."</li>
+          <li><strong>Qué se llevan:</strong> "Al final, cada participante recibe un certificado, y durante el programa tienen acceso a una comunidad privada para resolver dudas."</li>
+        </ol>
+        <p style="font-size:13px; color:#5a6b80;">🎥 Si usaste el video de la página o lo mencionaste antes, puedes decir: <em>"Como viste en el video, esto no es teoría — son situaciones reales que su equipo va a enfrentar."</em></p>
+
+        <h2>Casos prácticos adaptados a la institución</h2>
+        <p class="goal">Úsalos para hacer tangible el valor del programa durante la presentación o al responder "¿esto realmente nos sirve a nosotros?". Elige el que más se parezca al dolor que mencionó el lead en el descubrimiento. Israel adapta el ejercicio real a los planos, turnos y personal del cliente durante la sesión de diagnóstico de riesgos (paquetes Hospital y Red Hospitalaria).</p>
+
+        <details open>
+          <summary>Maternidad — intento de sustracción de recién nacido</summary>
+          <div class="objection-body">
+            <p style="font-size:13.5px; margin:0 0 10px;"><strong>Escenario:</strong> Una persona sin identificación visible ingresa al área de maternidad vistiendo ropa similar al uniforme de enfermería, aprovechando el cambio de turno. Se acerca a una cuna, carga al bebé y se dirige hacia una salida secundaria poco vigilada.</p>
+            <p style="font-size:12.5px; font-weight:700; margin:0 0 6px;">Lo que el equipo practica en la clase en vivo:</p>
+            <ol style="margin:0;">
+              <li><strong>Identificación temprana</strong> — reconocer banderas rojas: ausencia de gafete, comportamiento evasivo, desconocimiento del protocolo de la unidad.</li>
+              <li><strong>Activación del código</strong> (código Pink/Rosa u homólogo institucional) — quién lo activa, en cuánto tiempo, y quién recibe la alerta primero.</li>
+              <li><strong>Bloqueo de salidas</strong> — qué personal cubre cuáles puntos de salida en los primeros 90 segundos, sin necesidad de confrontación física.</li>
+              <li><strong>Coordinación con el oficial de turno</strong> — cómo se comunica el personal clínico (que no es seguridad) con el equipo de seguridad sin generar pánico visible a otros pacientes.</li>
+              <li><strong>Debrief post-incidente</strong> — qué se documenta y cómo se reporta a dirección.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>Urgencias — violencia de un acompañante o paciente</summary>
+          <div class="objection-body">
+            <p style="font-size:13.5px; margin:0 0 10px;"><strong>Escenario:</strong> Un acompañante, frustrado por el tiempo de espera o un diagnóstico, levanta la voz, empuja a una enfermera y amenaza con volver "con alguien más". Hay otros pacientes y familiares cerca, en un espacio reducido.</p>
+            <p style="font-size:12.5px; font-weight:700; margin:0 0 6px;">Lo que el equipo practica en la clase en vivo:</p>
+            <ol style="margin:0;">
+              <li><strong>Desescalada verbal</strong> — frases y postura corporal que bajan la tensión sin detonar una reacción violenta.</li>
+              <li><strong>Posicionamiento del personal de seguridad</strong> — cómo acercarse sin bloquear la salida del agresor ni acorralarlo.</li>
+              <li><strong>Protección del resto de la sala</strong> — cómo mover discretamente a otros pacientes y personal fuera de la línea de riesgo.</li>
+              <li><strong>Decisión de escalar</strong> — en qué punto exacto se llama a la policía local, y quién toma esa decisión.</li>
+              <li><strong>Documentación legal</strong> — qué registrar para proteger al hospital ante una posible demanda.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>Psiquiatría / urgencias — fuga de paciente</summary>
+          <div class="objection-body">
+            <p style="font-size:13.5px; margin:0 0 10px;"><strong>Escenario:</strong> Un paciente en crisis, bajo observación, aprovecha un descuido durante un cambio de turno o traslado y sale del área restringida hacia zonas comunes del hospital, con riesgo para sí mismo y para terceros.</p>
+            <p style="font-size:12.5px; font-weight:700; margin:0 0 6px;">Lo que el equipo practica en la clase en vivo:</p>
+            <ol style="margin:0;">
+              <li><strong>Protocolo de código de fuga</strong> — activación inmediata y descripción estandarizada del paciente al resto del personal.</li>
+              <li><strong>Control de accesos</strong> — qué puertas y elevadores se bloquean primero según el plano real del edificio.</li>
+              <li><strong>Abordaje de bajo riesgo</strong> — cómo el personal de seguridad contiene sin usar fuerza innecesaria, priorizando la condición clínica del paciente.</li>
+              <li><strong>Coordinación con el equipo clínico</strong> — quién reevalúa al paciente apenas es ubicado, y quién informa a la familia.</li>
+              <li><strong>Prevención a futuro</strong> — qué cambia en el protocolo de la unidad después del incidente.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>Entrada principal — amenaza con arma</summary>
+          <div class="objection-body">
+            <p style="font-size:13.5px; margin:0 0 10px;"><strong>Escenario:</strong> Una persona ingresa por la entrada principal mostrando un arma, exigiendo ver a un paciente o a un familiar. El área de recepción está llena de público.</p>
+            <p style="font-size:12.5px; font-weight:700; margin:0 0 6px;">Lo que el equipo practica en la clase en vivo:</p>
+            <ol style="margin:0;">
+              <li><strong>Código de arma activa</strong> (lockdown) — cómo se anuncia sin generar pánico masivo ni alertar al agresor de inmediato.</li>
+              <li><strong>Evacuación y resguardo</strong> — diferencia entre correr, esconderse y confrontar (run-hide-fight), aplicado al layout específico del hospital.</li>
+              <li><strong>Comunicación con autoridades</strong> — qué información exacta se da al 911 o equivalente, y quién es el punto de contacto con la policía al llegar.</li>
+              <li><strong>Rol del personal no armado</strong> — qué hace el personal clínico y administrativo mientras seguridad contiene la situación.</li>
+              <li><strong>Reunificación y conteo</strong> — cómo se verifica que todo el personal y pacientes estén a salvo después del incidente.</li>
+            </ol>
+          </div>
+        </details>
+
+        <h2><span class="step-badge">4</span>Paquetes y precio</h2>
+        <p class="step-meta">3–5 minutos</p>
+        <p class="goal">Objetivo: presentar el paquete que corresponde a SU tamaño de equipo, no los 4 de un tirón.</p>
+        <div class="say"><span class="say-label">Decir</span>"Según lo que me cuentas, el paquete que más te conviene es [nombre del paquete]."</div>
+        <p style="font-size:13.5px; margin:14px 0 8px;">Guía de paquetes — usa solo el que aplica; no abrumes con los 4:</p>
+        <table>
+          <thead><tr><th>Paquete</th><th>Tamaño</th><th>Inversión</th><th>Incluye además</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Clínica</strong></td><td>Hasta 10 participantes</td><td>$3,000 – $4,000</td><td>Programa completo, grabaciones, comunidad, certificado</td></tr>
+            <tr style="background:#f3e4e1;"><td><strong>Hospital</strong> ★ más solicitado</td><td>Hasta 25 participantes</td><td>$4,500 – $6,000</td><td>Todo lo anterior + diagnóstico de riesgos con la dirección + reporte de asistencia y avance</td></tr>
+            <tr><td><strong>Red Hospitalaria</strong></td><td>Hasta 50 participantes, varias sedes</td><td>$6,500 – $8,000</td><td>Todo lo anterior + asesoría 1:1 con Israel para la dirección de seguridad + casos prácticos adaptados a su institución</td></tr>
+            <tr><td><strong>Empresa de Seguridad</strong></td><td>Personal propio, cualquier cantidad</td><td>Cotización según cantidad de oficiales</td><td>Certificado por oficial, listo para presentar en licitaciones</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13.5px; margin:0 0 10px;">Si preguntan por más de 50 participantes o varias instituciones:</p>
+        <div class="say"><span class="say-label">Decir</span>"Eso lo manejamos como cotización a la medida — se lo preparamos después de esta llamada."</div>
+        <p style="font-size:13.5px; margin:0 0 8px;">Da el número con seguridad, sin tartamudear ni sonar como si estuvieras adivinando:</p>
+        <div class="say"><span class="say-label">Decir</span>"La inversión para el paquete [X] está entre $[rango]. Esto varía un poco según el número exacto de participantes y si necesitan algo adicional, pero ese es el rango en el que te vas a mover."</div>
+
+        <h2><span class="step-badge">5</span>Manejo de objeciones</h2>
+        <p class="goal">Haz clic en cada objeción para ver la respuesta.</p>
+
+        <details>
+          <summary>"Está muy caro" / "No tenemos presupuesto ahora"</summary>
+          <div class="objection-body">
+            <div class="say"><span class="say-label">Decir</span>"Entiendo, es una inversión real. Te pregunto algo: ¿qué les costaría a ustedes un incidente mal manejado — un robo de bebé, una agresión en urgencias que termine en demanda? La mayoría de las instituciones con las que hablamos, cuando hacen esa cuenta, ven que el costo de NO estar preparados es mucho mayor que el del programa."</div>
+            <p style="font-size:13px; margin:10px 0 6px;">Si insisten en presupuesto:</p>
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"¿Te sirve que te mandemos la propuesta por escrito para que la presentes a quien aprueba el presupuesto? Así no tienes que decidir tú solo en este momento."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"Necesito pensarlo" / "Tengo que consultarlo con mi equipo"</summary>
+          <div class="objection-body">
+            <div class="say"><span class="say-label">Decir</span>"Totalmente, tiene sentido. ¿Qué información necesitarías tener a la mano para esa conversación? Te la preparo ahora mismo para que no tengas que adivinar nada."</div>
+            <p style="font-size:12.5px; color:#5a6b80; margin:0;">⚠️ Nunca dejes la llamada sin un siguiente paso concreto (fecha de seguimiento, o la propuesta enviada con fecha de respuesta).</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Por qué no contratamos a alguien local más barato?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Claro que existen opciones más económicas, y cada quien decide qué le sirve. La diferencia aquí es que no estás pagando por un instructor cualquiera — estás pagando por protocolos probados en hospitales acreditados de Estados Unidos, y por alguien que además tiene la perspectiva de las fuerzas del orden, que es la combinación que normalmente ningún instructor local tiene."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Esto reemplaza a nuestra empresa de seguridad contratada?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"No, al contrario — esto complementa a tu equipo de seguridad actual, sea interno o contratado. Lo que hace es profesionalizarlos con protocolos específicos de hospitales, que normalmente no vienen incluidos en la capacitación general de seguridad comercial."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Es legal / está certificado oficialmente?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Es un programa de capacitación complementaria — no reemplaza ni otorga una licencia estatal, si es que su país o estado requiere alguna para el rol de seguridad. Lo que sí garantiza es que su equipo aprenda protocolos reales, probados, con un certificado de finalización del programa."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Cuándo empieza el próximo grupo?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Eso lo coordinamos directamente contigo una vez que confirmes el paquete — trabajamos las fechas según la disponibilidad de tu equipo."</div>
+          </div>
+        </details>
+
+        <h2><span class="step-badge">6</span>Cierre</h2>
+        <p class="goal">Objetivo: siempre terminar con un siguiente paso claro y una fecha.</p>
+        <p style="font-size:13.5px; font-weight:700; margin:0 0 8px;">Si está listo para avanzar:</p>
+        <div class="say" style="background:#e7f0e5; border-left-color:#3f6b3f;"><span class="say-label" style="color:#3f6b3f;">Decir</span>"Perfecto, entonces lo que hacemos es: te mando la propuesta formal por escrito hoy mismo con el paquete [X] y la inversión que platicamos. ¿A qué correo te la envío? Y en cuanto la tengas, me avisas y coordinamos el primer pago para reservar su lugar en el próximo grupo."</div>
+        <p style="font-size:13.5px; font-weight:700; margin:14px 0 8px;">Si necesita más tiempo:</p>
+        <div class="say" style="background:#e7f0e5; border-left-color:#3f6b3f;"><span class="say-label" style="color:#3f6b3f;">Decir</span>"Sin problema. Te mando la propuesta por escrito de todas formas, para que la tengas a la mano. ¿Te parece si agendamos una llamada de seguimiento para el [día específico, no 'la próxima semana' en genérico]?"</div>
+        <p style="font-size:13.5px; font-weight:700; margin:14px 0 8px;">Nunca termines la llamada sin:</p>
+        <ol>
+          <li>Un siguiente paso específico (propuesta enviada, fecha de pago, fecha de seguimiento).</li>
+          <li>Registrar en el CRM el estado actualizado del lead y una nota de lo que se conversó.</li>
+        </ol>
+
+        <h2>Recordatorios rápidos</h2>
+        <ul>
+          <li>🚫 Nunca prometas resultados ("garantizamos que no van a tener incidentes") — el programa prepara, no garantiza.</li>
+          <li>🚫 No inventes testimonios ni cifras de instituciones anteriores si no te las han dado explícitamente.</li>
+          <li>🗣️ Usa lenguaje neutro en género cuando hables del equipo del lead ("su personal", "quienes conforman el equipo") salvo que la persona use un género específico primero.</li>
+          <li>❓ Si la llamada se complica o hay una pregunta que no sabes responder, nunca improvises un dato técnico — di "eso te lo confirmo con Israel y te escribo" y anótalo en el CRM.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Modal: nuevo lead ===== -->
+<div class="modal-overlay" id="new-lead-modal">
+  <div class="modal-box">
+    <button class="modal-close" data-close-modal="new-lead-modal">&times;</button>
+    <h3 id="new-lead-title">Registrar lead</h3>
+    <form id="new-lead-form">
+      <div class="field-row">
+        <div class="field"><label>Nombre *</label><input type="text" id="nl-name" required></div>
+        <div class="field">
+          <label>Tipo</label>
+          <select id="nl-type">
+            <option value="individual">Profesional individual</option>
+            <option value="institucion">Institución</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>WhatsApp / Teléfono</label><input type="text" id="nl-phone" placeholder="+1 809 000 0000"></div>
+        <div class="field"><label>Correo</label><input type="email" id="nl-email"></div>
+      </div>
+      <p class="hint" style="margin-bottom:14px;">Necesitas al menos un medio de contacto (teléfono o correo). Puedes completar el resto después.</p>
+
+      <button type="button" class="btn-ghost" id="toggle-more-fields" style="padding-left:0; margin-bottom:10px;">+ Completar más datos</button>
+
+      <div id="more-fields" style="display:none;">
+        <div class="field-row" id="institution-fields" style="display:none;">
+          <div class="field"><label>Institución (hospital / clínica / empresa)</label><input type="text" id="nl-org"></div>
+          <div class="field"><label>Cargo del contacto</label><input type="text" id="nl-title"></div>
+        </div>
+        <div class="field-row" id="decision-maker-row" style="display:none;">
+          <div class="field"><label>¿Quién decide la compra?</label><input type="text" id="nl-decision"></div>
+          <div class="field"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>País</label><input type="text" id="nl-country"></div>
+          <div class="field"><label>Programa / servicio de interés</label><input type="text" id="nl-interest"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Origen del lead</label><input type="text" id="nl-source" placeholder="Referido, web, evento..."></div>
+          <div class="field"><label>Próximo seguimiento</label><input type="datetime-local" id="nl-followup"></div>
+        </div>
+        <div class="field-row single">
+          <div class="field"><label>Notas</label><textarea id="nl-notes"></textarea></div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:6px;">
+        <button type="submit" class="btn btn-primary">Guardar lead</button>
+        <button type="button" class="btn btn-secondary" data-close-modal="new-lead-modal">Cancelar</button>
+      </div>
+      <div class="hint" id="new-lead-feedback"></div>
+    </form>
+
+    <div id="duplicate-warning" style="display:none; margin-top:16px; background:#fef3c7; border-radius:8px; padding:14px;">
+      <p style="font-size:13.5px; margin-bottom:10px;">Ya existe un lead con ese teléfono o correo: <strong id="duplicate-name"></strong>. ¿Es la misma persona/institución?</p>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="duplicate-view-btn">Ver ese lead</button>
+        <button class="btn btn-primary" id="duplicate-create-anyway-btn">Crear de todas formas</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Modal: ficha de lead ===== -->
+<div class="modal-overlay" id="lead-detail-modal">
+  <div class="modal-box" style="max-width:720px;">
+    <button class="modal-close" data-close-modal="lead-detail-modal">&times;</button>
+    <h3 id="ld-name">Cargando...</h3>
+    <div class="lead-top-info" id="ld-top-info"></div>
+
+    <div class="btn-row" style="margin-bottom:18px;" id="ld-quick-actions"></div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h4 style="font-size:14px; color:var(--navy); margin-bottom:10px;">Registrar actividad</h4>
+      <form id="activity-form">
+        <div class="field-row">
+          <div class="field">
+            <label>Tipo</label>
+            <select id="act-type">
+              <option value="llamada">Llamada</option>
+              <option value="mensaje">Mensaje</option>
+              <option value="reunion">Reunión</option>
+              <option value="propuesta">Propuesta</option>
+              <option value="nota">Nota</option>
+            </select>
+          </div>
+          <div class="field"><label>Etapa</label><select id="act-status"></select></div>
+        </div>
+        <div class="field-row single">
+          <div class="field"><label>¿Qué se habló?</label><textarea id="act-content" placeholder="Resultado de la conversación..."></textarea></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Próxima acción</label>
+            <select id="act-next-type">
+              <option value="">— Ninguna por ahora —</option>
+              <option value="llamar">Llamar</option>
+              <option value="enviar_propuesta">Enviar propuesta</option>
+              <option value="enviar_whatsapp">Enviar WhatsApp</option>
+              <option value="reunion">Reunión</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="field"><label>Fecha de la próxima acción</label><input type="datetime-local" id="act-next-due"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <span class="hint" id="activity-feedback"></span>
+      </form>
+    </div>
+
+    <h4 style="font-size:14px; color:var(--navy); margin-bottom:10px;">Historial</h4>
+    <div id="ld-history"></div>
+  </div>
+</div>
+
+<!-- ===== Modal: reprogramar tarea ===== -->
+<div class="modal-overlay" id="reschedule-modal">
+  <div class="modal-box" style="max-width:420px;">
+    <button class="modal-close" data-close-modal="reschedule-modal">&times;</button>
+    <h3>Reprogramar</h3>
+    <form id="reschedule-form">
+      <div class="field" style="margin-bottom:14px;">
+        <label><input type="checkbox" id="resched-no-show" style="width:auto; margin-right:6px;">No asistió a la cita original</label>
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label>Nueva fecha</label>
+        <input type="datetime-local" id="resched-new-due" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Confirmar</button>
+    </form>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+<script>
+(function(){
+  const loginScreen = document.getElementById('login-screen');
+  const appScreen = document.getElementById('app-screen');
+  const loginForm = document.getElementById('login-form');
+  const loginError = document.getElementById('login-error');
+  const userLabel = document.getElementById('user-label');
+  const logoutBtn = document.getElementById('logout-btn');
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      if (window.CRM && window.CRM.onTabShown) window.CRM.onTabShown(btn.dataset.tab);
+    });
+  });
+
+  function showApp(email, role) {
+    loginScreen.style.display = 'none';
+    appScreen.style.display = 'block';
+    userLabel.textContent = email;
+    document.getElementById('admin-tab-btn').style.display = role === 'admin' ? '' : 'none';
+    if (window.CRM) window.CRM.init(role);
+  }
+
+  function showLogin() {
+    loginScreen.style.display = 'flex';
+    appScreen.style.display = 'none';
+    document.getElementById('register-box').style.display = 'none';
+    document.querySelector('#login-screen > .login-box:first-child').style.display = 'block';
+  }
+
+  document.getElementById('show-register').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('#login-screen > .login-box:first-child').style.display = 'none';
+    document.getElementById('register-box').style.display = 'block';
+  });
+
+  document.getElementById('show-login').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('register-box').style.display = 'none';
+    document.querySelector('#login-screen > .login-box:first-child').style.display = 'block';
+  });
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    loginError.style.display = 'none';
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        showApp(data.email, data.role);
+      } else {
+        loginError.style.display = 'block';
+      }
+    } catch (e) {
+      loginError.style.display = 'block';
+    }
+  });
+
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const registerError = document.getElementById('register-error');
+    registerError.style.display = 'none';
+    const email = document.getElementById('register-email').value.trim();
+    const password = document.getElementById('register-password').value;
+    const inviteCode = document.getElementById('register-invite').value.trim();
+
+    try {
+      const res = await fetch('/api/admin/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, inviteCode }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        showApp(data.email, data.role);
+      } else {
+        const messages = {
+          invalid_invite_code: 'Código de invitación inválido.',
+          email_already_registered: 'Ese correo ya tiene una cuenta. Inicia sesión.',
+          password_too_short: 'La contraseña debe tener al menos 8 caracteres.',
+          missing_fields: 'Completa todos los campos.',
+        };
+        registerError.textContent = messages[data.error] || 'No se pudo crear la cuenta.';
+        registerError.style.display = 'block';
+      }
+    } catch (e) {
+      registerError.textContent = 'No se pudo crear la cuenta. Intenta de nuevo.';
+      registerError.style.display = 'block';
+    }
+  });
+
+  logoutBtn.addEventListener('click', () => {
+    document.cookie = 'admin_session=; Path=/; Max-Age=0';
+    showLogin();
+  });
+
+  // On page load, check if there's a valid session cookie already
+  fetch('/api/admin/me').then(async (res) => {
+    if (res.status === 200) {
+      const data = await res.json();
+      showApp(data.email, data.role);
+    } else {
+      showLogin();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
