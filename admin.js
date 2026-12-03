@@ -62,6 +62,7 @@
       ...opts,
     });
     if (res.status === 401) {
+      alert('Tu sesión expiró. Vuelve a iniciar sesión.');
       window.location.reload();
       throw new Error('unauthorized');
     }
@@ -571,7 +572,14 @@
       document.getElementById('invite-form').reset();
       loadUsers();
     } else {
-      feedback.textContent = data.error === 'email_already_registered' ? 'Ese correo ya tiene cuenta.' : 'No se pudo invitar.';
+      const ERROR_MESSAGES = {
+        email_already_registered: 'Ese correo ya tiene cuenta.',
+        password_too_short: 'La contraseña debe tener al menos 8 caracteres.',
+        missing_fields: 'Falta el correo, la contraseña o el rol.',
+        invalid_role: 'Rol inválido.',
+        invalid_invite_code: 'Código de invitación inválido (revisa la configuración).',
+      };
+      feedback.textContent = ERROR_MESSAGES[data.error] || `No se pudo invitar (${data.error || 'error desconocido'}).`;
     }
   });
 
