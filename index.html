@@ -198,6 +198,45 @@
     .lang-switch button{padding:6px 12px; font-size:12px;}
   }
 </style>
+<script>
+(function(){
+  var key='shMarketingConsent', choice=null, started=false, sent={};
+  try { choice=localStorage.getItem(key); } catch(e){}
+  function start(){
+    if(started || choice!=='yes') return;
+    started=true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1990111262401141');
+    fbq('track','PageView');
+  }
+  window.shMetaTrack=function(event){
+    if(choice!=='yes'||!started||sent[event]) return;
+    sent[event]=true;
+    window.fbq('track',event);
+  };
+  function choose(value){
+    choice=value;
+    try{localStorage.setItem(key,value);}catch(e){}
+    if(value==='yes'){if(started)window.fbq('consent','grant');else start();}
+    else if(started)window.fbq('consent','revoke');
+    document.getElementById('sh-consent').hidden=true;
+  }
+  if(choice==='yes')start();
+  document.addEventListener('DOMContentLoaded',function(){
+    var box=document.getElementById('sh-consent');
+    if(!choice)box.hidden=false;
+    document.getElementById('sh-accept').onclick=function(){choose('yes');};
+    document.getElementById('sh-reject').onclick=function(){choose('no');};
+    document.getElementById('sh-preferences').onclick=function(){box.hidden=false;};
+  });
+  window.addEventListener('message',function(e){
+    if(e.origin!=='https://calendly.com'||!e.data||e.data.event!=='calendly.event_scheduled')return;
+    var wrap=document.getElementById('calendlyWrap');
+    if(!wrap||!Array.from(wrap.querySelectorAll('iframe')).some(function(frame){return frame.contentWindow===e.source;}))return;
+    window.shMetaTrack('Schedule');
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -366,7 +405,7 @@
               teamSize: tamano,
               source: 'home-qualify-form',
             }),
-          }).catch(function(){});
+          }).then(function(response){return response.ok ? response.json() : null;}).then(function(result){if(result && result.ok === true && window.shMetaTrack) window.shMetaTrack('Lead');}).catch(function(){});
 
           var wrap = document.getElementById('calendlyWrap');
           wrap.innerHTML = '<div class="calendly-inline-widget" data-url="' + baseUrl + '" style="min-width:280px;width:100%;height:700px;"></div>';
@@ -586,7 +625,7 @@
         message: mensaje,
         locale: isEn ? 'en' : 'es',
       }),
-    }).catch(function(){});
+    }).then(function(response){return response.ok ? response.json() : null;}).then(function(result){if(result && result.ok === true && window.shMetaTrack) window.shMetaTrack('Lead');}).catch(function(){});
 
     var url = 'https://wa.me/12013172879?text=' + encodeURIComponent(texto);
     window.open(url, '_blank', 'noopener');
@@ -841,5 +880,10 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"3d468753df114c099bddb72db794c762","r":1,"spa":2}' crossorigin="anonymous"></script>
+<aside id="sh-consent" hidden aria-label="Preferencias de publicidad / Advertising preferences" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;z-index:9999;background:#fff;color:#102a43;padding:16px;border:1px solid #b8d4ec;border-radius:12px;box-shadow:0 4px 24px #0003;font-size:14px">
+<p>Con tu permiso, usamos el píxel de Meta para medir visitas y conversiones publicitarias. Puedes rechazarlo sin afectar el formulario ni las citas. / With your permission, we use Meta Pixel to measure visits and ad conversions. Declining does not affect forms or bookings.</p>
+<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button type="button" id="sh-accept" style="padding:10px;background:#102a43;color:white;border:0;border-radius:6px;cursor:pointer">Aceptar / Accept</button><button type="button" id="sh-reject" style="padding:10px;background:white;color:#102a43;border:1px solid #102a43;border-radius:6px;cursor:pointer">Rechazar / Decline</button></div>
+</aside>
+<button type="button" id="sh-preferences" style="display:block;margin:12px auto;padding:8px;border:1px solid #102a43;border-radius:6px;background:white;color:#102a43;cursor:pointer">Preferencias de publicidad / Advertising preferences</button>
 </body>
 </html>
