@@ -222,6 +222,7 @@
       <h1>Seguridad y Safety Hospitalaria — CRM</h1>
       <div class="user-info">
         <span id="user-label"></span>
+        <button id="change-password-btn">Cambiar contraseña</button>
         <button id="logout-btn">Cerrar sesión</button>
       </div>
     </div>
@@ -621,6 +622,29 @@
         <input type="datetime-local" id="resched-new-due" required>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">Confirmar</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="change-password-modal">
+  <div class="modal-box" style="max-width:420px;">
+    <button class="modal-close" data-close-modal="change-password-modal">&times;</button>
+    <h3>Cambiar contraseña</h3>
+    <form id="change-password-form">
+      <div class="field" style="margin-bottom:14px;">
+        <label>Contraseña actual</label>
+        <input type="password" id="cp-current" required>
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label>Nueva contraseña (mínimo 8 caracteres)</label>
+        <input type="password" id="cp-new" required minlength="8">
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label>Confirmar nueva contraseña</label>
+        <input type="password" id="cp-confirm" required minlength="8">
+      </div>
+      <p id="change-password-feedback" style="font-size:13px; margin-bottom:10px;"></p>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Guardar</button>
     </form>
   </div>
 </div>

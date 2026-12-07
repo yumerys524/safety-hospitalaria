@@ -77,6 +77,42 @@
     if (closeId) closeModal(closeId);
   });
 
+  document.getElementById('change-password-btn').addEventListener('click', () => {
+    document.getElementById('change-password-form').reset();
+    document.getElementById('change-password-feedback').textContent = '';
+    openModal('change-password-modal');
+  });
+
+  document.getElementById('change-password-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const feedback = document.getElementById('change-password-feedback');
+    const currentPassword = document.getElementById('cp-current').value;
+    const newPassword = document.getElementById('cp-new').value;
+    const confirmPassword = document.getElementById('cp-confirm').value;
+
+    if (newPassword !== confirmPassword) {
+      feedback.textContent = 'Las contraseñas nuevas no coinciden.';
+      return;
+    }
+
+    const data = await api('/api/admin/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+
+    if (data.ok) {
+      feedback.textContent = 'Contraseña actualizada.';
+      setTimeout(() => closeModal('change-password-modal'), 1000);
+    } else {
+      const ERROR_MESSAGES = {
+        invalid_current_password: 'La contraseña actual no es correcta.',
+        password_too_short: 'La nueva contraseña debe tener al menos 8 caracteres.',
+        missing_fields: 'Completa todos los campos.',
+      };
+      feedback.textContent = ERROR_MESSAGES[data.error] || 'No se pudo cambiar la contraseña.';
+    }
+  });
+
   // ===================== Mi jornada =====================
 
   async function loadDay() {
