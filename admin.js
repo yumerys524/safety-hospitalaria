@@ -491,7 +491,25 @@
         <div class="meta">${fmtDateTime(a.created_at)} · ${escapeHtml(a.user_email || '')}</div>
       </div>
     `).join('') || '<div class="empty-state" style="padding:16px;">Sin historial todavía.</div>';
+
+    const deleteBtn = document.getElementById('ld-delete-btn');
+    deleteBtn.style.display = currentRole === 'admin' ? '' : 'none';
   }
+
+  document.getElementById('ld-delete-btn').addEventListener('click', async () => {
+    if (!currentLeadId) return;
+    const name = document.getElementById('ld-name').textContent;
+    if (!confirm(`¿Eliminar definitivamente "${name}"? Esta acción no se puede deshacer.`)) return;
+
+    const res = await api('/api/admin/leads?id=' + currentLeadId, { method: 'DELETE' });
+    if (res.ok) {
+      closeModal('lead-detail-modal');
+      loadLeads();
+      loadDay();
+    } else {
+      alert('No se pudo eliminar el lead: ' + (res.error || 'error desconocido'));
+    }
+  });
 
   function activityLine(a) {
     if (a.type === 'cambio_etapa') return `Etapa cambiada de <strong>${escapeHtml(a.from_status)}</strong> a <strong>${escapeHtml(a.to_status)}</strong>.`;

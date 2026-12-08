@@ -560,7 +560,10 @@
 <div class="modal-overlay" id="lead-detail-modal">
   <div class="modal-box" style="max-width:720px;">
     <button class="modal-close" data-close-modal="lead-detail-modal">&times;</button>
-    <h3 id="ld-name">Cargando...</h3>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+      <h3 id="ld-name">Cargando...</h3>
+      <button class="btn btn-secondary" id="ld-delete-btn" style="display:none; color:#b42318; border-color:#b42318;">Eliminar lead</button>
+    </div>
     <div class="lead-top-info" id="ld-top-info"></div>
 
     <div class="btn-row" style="margin-bottom:18px;" id="ld-quick-actions"></div>

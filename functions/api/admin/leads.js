@@ -1,4 +1,4 @@
-import { getSession, jsonResponse } from '../../_lib/auth.js';
+import { getSession, requireAdmin, jsonResponse } from '../../_lib/auth.js';
 
 const VALID_STATUSES = ['nuevo', 'contactado', 'llamada agendada', 'propuesta enviada', 'ganado', 'perdido'];
 const VALID_TYPES = ['individual', 'institucion'];
@@ -18,7 +18,7 @@ export async function onRequestGet(context) {
   const ownerParam = url.searchParams.get('owner') || '';
   const followUp = url.searchParams.get('follow_up') || '';
 
-  const conditions = [];
+  const conditions = ['leads.deleted_at IS NULL'];
   const params = [];
 
   if (session.role === 'admin') {
@@ -51,7 +51,7 @@ export async function onRequestGet(context) {
     conditions.push("leads.next_follow_up_at IS NOT NULL AND leads.next_follow_up_at > datetime('now')");
   }
 
-  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+  const where = `WHERE ${conditions.join(' AND ')}`;
 
   const { results } = await env.DB.prepare(
     `SELECT leads.id, leads.name, leads.organization, leads.email, leads.phone, leads.lead_type,
@@ -199,6 +199,38 @@ export async function onRequestPatch(context) {
       `INSERT INTO activities (lead_id, user_id, type, from_status, to_status) VALUES (?, ?, 'cambio_etapa', ?, ?)`
     ).bind(id, session.id, lead.status, body.status).run();
   }
+
+  return jsonResponse({ ok: true });
+}
+
+// DELETE /api/admin/leads?id=123 — soft-delete a lead: hides it from the
+// normal list views but keeps the row, its activities and tasks, plus a
+// record of who removed it and when. Admin-only: closers can't delete
+// leads, even their own (test data and duplicates are an admin judgment
+// call, not routine cleanup). A hard delete isn't offered — with two admins
+// sharing this CRM, a vanished lead with no trace is a bigger problem than
+// one sitting hidden.
+export async function onRequestDelete(context) {
+  const { request, env } = context;
+  const session = await getSession(request, env);
+  const deny = requireAdmin(session);
+  if (deny) return deny;
+
+  const url = new URL(request.url);
+  const id = url.searchParams.get('id');
+  if (!id) return jsonResponse({ ok: false, error: 'missing_id' }, 400);
+
+  const lead = await env.DB.prepare('SELECT id, deleted_at FROM leads WHERE id = ?').bind(id).first();
+  if (!lead) return jsonResponse({ ok: false, error: 'not_found' }, 404);
+  if (lead.deleted_at) return jsonResponse({ ok: false, error: 'already_deleted' }, 400);
+
+  await env.DB.prepare(
+    `UPDATE leads SET deleted_at = datetime('now'), deleted_by_user_id = ? WHERE id = ?`
+  ).bind(session.id, id).run();
+
+  await env.DB.prepare(
+    `INSERT INTO activities (lead_id, user_id, type, content) VALUES (?, ?, 'nota', 'Lead eliminado.')`
+  ).bind(id, session.id).run();
 
   return jsonResponse({ ok: true });
 }
