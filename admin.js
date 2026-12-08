@@ -471,6 +471,19 @@
       <div><strong>Etapa:</strong> <span class="pill ${statusClass(lead.status)}">${escapeHtml(lead.status)}</span></div>
     `;
 
+    document.getElementById('ld-form-data').innerHTML = `
+      <div><strong>Institución:</strong> ${escapeHtml(lead.organization || '—')}</div>
+      <div><strong>Email:</strong> ${escapeHtml(lead.email || '—')}</div>
+      <div><strong>Teléfono:</strong> ${escapeHtml(lead.phone || '—')}</div>
+      <div><strong>Tamaño del equipo:</strong> ${escapeHtml(lead.team_size || '—')}</div>
+      <div><strong>Cargo del contacto:</strong> ${escapeHtml(lead.contact_title || '—')}</div>
+      <div><strong>Quién decide la compra:</strong> ${escapeHtml(lead.decision_maker || '—')}</div>
+      <div><strong>País:</strong> ${escapeHtml(lead.country || '—')}</div>
+      <div><strong>Interés:</strong> ${escapeHtml(lead.interest || '—')}</div>
+      <div><strong>Origen:</strong> ${escapeHtml(lead.source || '—')}</div>
+      ${lead.notes ? `<div><strong>Notas:</strong> ${escapeHtml(lead.notes)}</div>` : ''}
+    `;
+
     const quickActions = [];
     if (lead.phone) {
       const waPhone = lead.phone.replace(/[^\d]/g, '');
