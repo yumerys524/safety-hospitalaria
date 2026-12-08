@@ -168,9 +168,13 @@
   .calendly-wrap.visible{display:block;}
   .calendly-inline-widget{min-width:280px; width:100%; height:700px;}
 
+  .ghl-form-wrap{border-radius:14px; overflow:hidden; box-shadow:0 8px 24px rgba(16,42,67,0.14); background:#fff; max-width:480px; margin:0 auto 32px;}
+  .ghl-form-wrap iframe{width:100%; height:950px; border:none; display:block;}
+
   @media (max-width:640px){
     .calendly-inline-widget{height:620px;}
     .qualify-form{padding:22px 18px;}
+    .ghl-form-wrap iframe{height:1050px;}
   }
   @media (max-width:360px){
     .calendly-inline-widget{min-width:260px;}
@@ -228,12 +232,6 @@
     document.getElementById('sh-accept').onclick=function(){choose('yes');};
     document.getElementById('sh-reject').onclick=function(){choose('no');};
     document.getElementById('sh-preferences').onclick=function(){box.hidden=false;};
-  });
-  window.addEventListener('message',function(e){
-    if(e.origin!=='https://calendly.com'||!e.data||e.data.event!=='calendly.event_scheduled')return;
-    var wrap=document.getElementById('calendlyWrap');
-    if(!wrap||!Array.from(wrap.querySelectorAll('iframe')).some(function(frame){return frame.contentWindow===e.source;}))return;
-    window.shMetaTrack('Schedule');
   });
 })();
 </script>
@@ -349,80 +347,33 @@
     <div class="section-title" style="text-align:center; font-size:clamp(20px,2.6vw,28px); font-weight:800; color:var(--navy); margin-bottom:8px;" data-i18n="agendarTitle">Agende su llamada</div>
     <p class="section-sub" style="text-align:center; color:#5a6b80; font-size:15px; margin-bottom:28px;" data-i18n="agendarSub">Cuéntenos un poco sobre su institución y elija el horario que mejor le convenga.</p>
 
-    <form class="qualify-form" id="qualifyForm">
-      <div class="field">
-        <label for="q-nombre" data-i18n="qLabelName">Nombre completo</label>
-        <input type="text" id="q-nombre" required autocomplete="name">
-      </div>
-      <div class="field">
-        <label for="q-institucion" data-i18n="qLabelInst">Nombre de la institución</label>
-        <input type="text" id="q-institucion" required autocomplete="organization">
-      </div>
-      <div class="field">
-        <label for="q-email" data-i18n="qLabelEmail">Correo electrónico</label>
-        <input type="email" id="q-email" required autocomplete="email">
-      </div>
-      <div class="field">
-        <label for="q-tamano" data-i18n="qLabelSize">Tamaño del equipo a capacitar</label>
-        <select id="q-tamano" required>
-          <option value="" disabled selected data-i18n="qOptSelect">Seleccione una opción</option>
-          <option value="1-10 personas" data-i18n="qOpt1">1–10 personas</option>
-          <option value="11-30 personas" data-i18n="qOpt2">11–30 personas</option>
-          <option value="31-60 personas" data-i18n="qOpt3">31–60 personas</option>
-          <option value="Más de 60 personas" data-i18n="qOpt4">Más de 60 personas</option>
-        </select>
-      </div>
-      <button type="submit" data-i18n="qSubmit">Continuar para elegir horario</button>
-    </form>
-
-    <div class="calendly-wrap" id="calendlyWrap"></div>
-    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    <div class="ghl-form-wrap">
+      <iframe
+        src="https://api.leadconnectorhq.com/widget/form/77C7cJxCHxb8mMqGiSaI"
+        style="width:100%;height:100%;border:none;border-radius:8px"
+        id="inline-77C7cJxCHxb8mMqGiSaI"
+        data-layout="{'id':'INLINE'}"
+        data-trigger-type="alwaysShow"
+        data-trigger-value=""
+        data-activation-type="alwaysActivated"
+        data-activation-value=""
+        data-deactivation-type="neverDeactivate"
+        data-deactivation-value=""
+        data-form-name="Form 1"
+        data-height="923"
+        data-layout-iframe-id="inline-77C7cJxCHxb8mMqGiSaI"
+        data-form-id="77C7cJxCHxb8mMqGiSaI"
+        data-cookie-consent="true"
+        data-cookie-consent-provider="auto"
+        title="Form 1"
+      ></iframe>
+    </div>
+    <script src="https://link.msgsndr.com/js/form_embed.js"></script>
     <script>
-      (function(){
-        var qForm = document.getElementById('qualifyForm');
-        if (!qForm) return;
-        qForm.addEventListener('submit', function(e){
-          e.preventDefault();
-          var nombre = document.getElementById('q-nombre').value.trim();
-          var institucion = document.getElementById('q-institucion').value.trim();
-          var email = document.getElementById('q-email').value.trim();
-          var tamano = document.getElementById('q-tamano').value;
-
-          var notas = 'Institución: ' + institucion + ' | Tamaño del equipo: ' + tamano;
-
-          var baseUrl = 'https://calendly.com/yumerysjimenez/30min?hide_event_type_details=1&hide_gdpr_banner=1';
-          baseUrl += '&name=' + encodeURIComponent(nombre);
-          baseUrl += '&email=' + encodeURIComponent(email);
-          baseUrl += '&a1=' + encodeURIComponent(notas);
-
-          fetch('/api/lead', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name: nombre,
-              organization: institucion,
-              email: email,
-              teamSize: tamano,
-              source: 'home-qualify-form',
-            }),
-          }).then(function(response){return response.ok ? response.json() : null;}).then(function(result){if(result && result.ok === true && window.shMetaTrack) window.shMetaTrack('Lead');}).catch(function(){});
-
-          var wrap = document.getElementById('calendlyWrap');
-          wrap.innerHTML = '<div class="calendly-inline-widget" data-url="' + baseUrl + '" style="min-width:280px;width:100%;height:700px;"></div>';
-          wrap.classList.add('visible');
-
-          qForm.style.display = 'none';
-
-          if (window.Calendly) {
-            window.Calendly.initInlineWidget({
-              url: baseUrl,
-              parentElement: wrap.querySelector('.calendly-inline-widget')
-            });
-          }
-
-          wrap.scrollIntoView({behavior:'smooth', block:'start'});
-        });
-      })();
+      window.addEventListener('message', function(e){
+        if (!e.data || e.data.type !== 'form-submit') return;
+        if (window.shMetaTrack) window.shMetaTrack('Lead');
+      });
     </script>
   </div>
 </section>
