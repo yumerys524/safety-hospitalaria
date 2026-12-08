@@ -73,7 +73,7 @@
 
   .calendly-wrap{border-radius:14px; overflow:hidden; box-shadow:0 8px 24px rgba(16,42,67,0.14); background:#fff; display:none;}
   .calendly-wrap.visible{display:block;}
-  .ghl-booking-widget{min-width:280px; width:100%; height:700px; border:none;}
+  .ghl-booking-widget{min-width:280px; width:100%; height:1100px; border:none;}
 
   footer{background:var(--navy); color:#9fb3c8; text-align:center; font-size:13px; padding:24px 0; letter-spacing:0.3px;}
   footer a{text-decoration:underline;}
@@ -81,7 +81,7 @@
   @media (max-width:640px){
     header{padding:36px 0 32px;}
     main{padding:36px 0 48px;}
-    .ghl-booking-widget{height:620px;}
+    .ghl-booking-widget{height:1300px;}
     .qualify-form{padding:22px 18px;}
   }
   @media (max-width:360px){
@@ -185,7 +185,7 @@
         }).catch(function(){});
 
         var wrap = document.getElementById('calendlyWrap');
-        wrap.innerHTML = '<iframe class="ghl-booking-widget" src="' + baseUrl + '" scrolling="no" id="ghlBookingIframe"></iframe>';
+        wrap.innerHTML = '<iframe class="ghl-booking-widget" src="' + baseUrl + '" scrolling="yes" id="ghlBookingIframe"></iframe>';
         wrap.classList.add('visible');
 
         document.getElementById('qualifyForm').style.display = 'none';
