@@ -192,6 +192,32 @@
       <div class="login-error" id="login-error">Correo o contraseña incorrectos.</div>
     </form>
     <p class="toggle-link"><a href="#" id="show-register">¿No tienes cuenta? Regístrate con tu código de invitación</a></p>
+    <p class="toggle-link"><a href="#" id="show-forgot">¿Olvidaste tu contraseña?</a></p>
+  </div>
+
+  <div class="login-box" id="forgot-box" style="display:none;">
+    <h2>Restablecer contraseña</h2>
+    <form id="forgot-form">
+      <div class="field">
+        <label for="forgot-email">Correo electrónico</label>
+        <input type="email" id="forgot-email" required autocomplete="username">
+      </div>
+      <button type="submit">Enviar enlace de restablecimiento</button>
+      <div class="login-error" id="forgot-error" style="color:#2e7d32;"></div>
+    </form>
+    <p class="toggle-link"><a href="#" id="show-login-from-forgot">Ya tengo cuenta, iniciar sesión</a></p>
+  </div>
+
+  <div class="login-box" id="reset-box" style="display:none;">
+    <h2>Elige tu nueva contraseña</h2>
+    <form id="reset-form">
+      <div class="field">
+        <label for="reset-password">Nueva contraseña (mínimo 8 caracteres)</label>
+        <input type="password" id="reset-password" required minlength="8" autocomplete="new-password">
+      </div>
+      <button type="submit">Guardar nueva contraseña</button>
+      <div class="login-error" id="reset-error"></div>
+    </form>
   </div>
 
   <div class="login-box" id="register-box" style="display:none;">
@@ -957,6 +983,8 @@
     loginScreen.style.display = 'flex';
     appScreen.style.display = 'none';
     document.getElementById('register-box').style.display = 'none';
+    document.getElementById('forgot-box').style.display = 'none';
+    document.getElementById('reset-box').style.display = 'none';
     document.querySelector('#login-screen > .login-box:first-child').style.display = 'block';
   }
 
@@ -970,6 +998,84 @@
     e.preventDefault();
     document.getElementById('register-box').style.display = 'none';
     document.querySelector('#login-screen > .login-box:first-child').style.display = 'block';
+  });
+
+  document.getElementById('show-forgot').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('#login-screen > .login-box:first-child').style.display = 'none';
+    document.getElementById('forgot-box').style.display = 'block';
+  });
+
+  document.getElementById('show-login-from-forgot').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('forgot-box').style.display = 'none';
+    document.querySelector('#login-screen > .login-box:first-child').style.display = 'block';
+  });
+
+  document.getElementById('forgot-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const forgotError = document.getElementById('forgot-error');
+    const email = document.getElementById('forgot-email').value.trim();
+    const submitBtn = e.target.querySelector('button[type=submit]');
+    submitBtn.disabled = true;
+
+    try {
+      await fetch('/api/admin/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+    } catch (e) {
+      // Intentionally ignored — we show the same message either way (see
+      // below): the endpoint never reveals whether the email is registered.
+    }
+
+    forgotError.textContent = 'Si ese correo tiene una cuenta, te enviamos un enlace para restablecer la contraseña. Revisa tu bandeja de entrada (y spam).';
+    forgotError.style.display = 'block';
+    submitBtn.disabled = false;
+  });
+
+  // If the page was opened via the reset link (?reset_token=...), show the
+  // "choose a new password" form instead of the normal login box.
+  const resetToken = new URLSearchParams(window.location.search).get('reset_token');
+  if (resetToken) {
+    document.querySelector('#login-screen > .login-box:first-child').style.display = 'none';
+    document.getElementById('reset-box').style.display = 'block';
+  }
+
+  document.getElementById('reset-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const resetError = document.getElementById('reset-error');
+    resetError.style.display = 'none';
+    const password = document.getElementById('reset-password').value;
+
+    try {
+      const res = await fetch('/api/admin/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: resetToken, password }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        window.history.replaceState({}, '', '/admin.html');
+        document.getElementById('reset-box').style.display = 'none';
+        document.querySelector('#login-screen > .login-box:first-child').style.display = 'block';
+        loginError.style.display = 'none';
+        alert('Contraseña actualizada. Ya puedes iniciar sesión con tu nueva contraseña.');
+      } else {
+        const messages = {
+          invalid_token: 'Este enlace no es válido. Solicita uno nuevo.',
+          token_already_used: 'Este enlace ya fue usado. Solicita uno nuevo si lo necesitas.',
+          token_expired: 'Este enlace venció (son válidos por 1 hora). Solicita uno nuevo.',
+          password_too_short: 'La contraseña debe tener al menos 8 caracteres.',
+        };
+        resetError.textContent = messages[data.error] || 'No se pudo actualizar la contraseña.';
+        resetError.style.display = 'block';
+      }
+    } catch (e) {
+      resetError.textContent = 'No se pudo actualizar la contraseña. Intenta de nuevo.';
+      resetError.style.display = 'block';
+    }
   });
 
   loginForm.addEventListener('submit', async (e) => {
