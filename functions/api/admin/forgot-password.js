@@ -34,10 +34,9 @@ export async function onRequestPost(context) {
 
   const resetUrl = `https://safetyhospitalaria.com/admin.html?reset_token=${token}`;
 
-  let debugInfo = null;
   if (env.RESEND_API_KEY) {
     try {
-      const resp = await fetch('https://api.resend.com/emails', {
+      await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${env.RESEND_API_KEY}`,
@@ -54,23 +53,11 @@ export async function onRequestPost(context) {
           `,
         }),
       });
-      const respText = await resp.text();
-      debugInfo = { status: resp.status, body: respText };
-      if (!resp.ok) console.error('forgot-password resend non-ok', resp.status, respText);
     } catch (err) {
       // Swallow email-sending failures — we still return ok:true either way
       // (same reasoning as not revealing user existence), but log server-side.
-      console.error('forgot-password email send failed', err, err && err.stack);
-      debugInfo = { error: String(err) };
+      console.error('forgot-password email send failed', err);
     }
-  } else {
-    debugInfo = { error: 'no_resend_api_key_in_env' };
-  }
-
-  // TEMP: surface debug info in the response for troubleshooting. Remove
-  // once the email send is confirmed working end-to-end.
-  if (request.headers.get('X-Debug-Email') === 'true') {
-    return jsonResponse({ ok: true, debugInfo });
   }
 
   return jsonResponse({ ok: true });
