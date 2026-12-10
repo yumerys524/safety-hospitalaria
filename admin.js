@@ -274,6 +274,7 @@
 
     const rows = leads.map((lead) => `
       <tr data-id="${lead.id}" style="cursor:pointer;">
+        <td data-label="Fecha">${lead.created_at ? fmtDateTime(lead.created_at) : '—'}</td>
         <td data-label="Nombre"><strong>${escapeHtml(lead.name)}</strong></td>
         <td data-label="Institución">${escapeHtml(lead.organization || '—')}</td>
         <td data-label="Etapa"><span class="pill ${statusClass(lead.status)}">${escapeHtml(lead.status)}</span></td>
@@ -284,7 +285,7 @@
 
     container.innerHTML = `
       <table>
-        <thead><tr><th>Nombre</th><th>Institución</th><th>Etapa</th><th>Responsable</th><th>Próximo seguimiento</th></tr></thead>
+        <thead><tr><th>Fecha</th><th>Nombre</th><th>Institución</th><th>Etapa</th><th>Responsable</th><th>Próximo seguimiento</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     `;
