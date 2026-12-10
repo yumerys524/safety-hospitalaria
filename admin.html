@@ -233,6 +233,7 @@
       <button class="tab-btn active" data-tab="day-tab">Mi jornada</button>
       <button class="tab-btn" data-tab="leads-tab">Leads</button>
       <button class="tab-btn" data-tab="script-tab">Guion de ventas</button>
+      <button class="tab-btn" data-tab="followup-script-tab">Guion de seguimiento</button>
       <button class="tab-btn" data-tab="presentation-tab">Presentación</button>
       <button class="tab-btn" data-tab="admin-tab" id="admin-tab-btn" style="display:none;">Administración</button>
     </div>
@@ -280,6 +281,101 @@
           <thead><tr><th>Correo</th><th>Rol</th><th>Estado</th><th>Desde</th><th>Acciones</th></tr></thead>
           <tbody id="users-table-body"></tbody>
         </table>
+      </div>
+    </div>
+
+    <div id="followup-script-tab" class="tab-panel">
+      <div class="script-doc">
+        <p style="font-size:12px; color:#5a6b80; margin:0 0 20px;">Uso interno del equipo de ventas.</p>
+
+        <h2>Cuándo usar este guion</h2>
+        <p style="margin:0 0 20px;">El lead llenó el formulario de la web o dejó su información de contacto, pero <strong>nunca llegó a agendar la llamada</strong>. En la pestaña Leads esto corresponde al estado <em>Nuevo</em> con una tarea de seguimiento vencida, o a un lead sin próximo seguimiento activo.</p>
+        <p class="goal">Objetivo de esta llamada: no es cerrar la venta. Es lograr que el lead agende, o directamente agendar ahí mismo si está listo. Si logras agendar, usa la pestaña "Guion de ventas" para esa llamada.</p>
+
+        <hr>
+
+        <h2>Antes de llamar</h2>
+        <p style="margin:0 0 20px;">Revisa en la pestaña Leads los datos que el lead dejó: nombre, institución, interés, origen. Entra con esa información ya en mente.</p>
+
+        <h2><span class="step-badge">1</span>Apertura</h2>
+        <p class="step-meta">10–15 segundos</p>
+        <div class="say"><span class="say-label">Decir</span>"Hola [nombre], soy [tu nombre], del equipo de Seguridad y Safety Hospitalaria. Te contacto porque dejaste tu información interesado/a en el programa para tu equipo — ¿tienes un minuto?"</div>
+        <p style="font-size:13px; color:#5a6b80; margin:0 0 8px;">Si no recuerda o pregunta qué programa:</p>
+        <div class="say"><span class="say-label">Decir</span>"Es el programa de capacitación en seguridad hospitalaria que vimos en la página — vi que dejaste tus datos pero no llegaste a agendar la llamada, por eso te contacto directamente."</div>
+
+        <h2><span class="step-badge">2</span>Reconectar con el interés</h2>
+        <div class="say"><span class="say-label">Decir</span>"Cuéntame rápido — ¿qué fue lo que te hizo dejar tus datos? ¿Es algo que están necesitando ahora en su institución, o estabas explorando opciones?"</div>
+        <p style="font-size:13px; color:#5a6b80; margin:10px 0 8px;">Escucha más de lo que hablas. Anota en el CRM (nota del lead):</p>
+        <ul>
+          <li>Tipo de institución (hospital, clínica, empresa de seguridad)</li>
+          <li>Tamaño aproximado del equipo</li>
+          <li>Urgencia real (incidente reciente, auditoría, requisito)</li>
+        </ul>
+
+        <h2><span class="step-badge">3</span>Por qué no agendó</h2>
+        <div class="say"><span class="say-label">Decir</span>"¿Qué te detuvo de agendar la llamada? Para ver si te puedo ayudar a resolverlo ahora mismo."</div>
+        <p class="goal" style="margin-top:14px;">Haz clic en cada objeción para ver la respuesta.</p>
+
+        <details>
+          <summary>"Se me olvidó / estaba ocupado"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Totalmente entendible. En lugar de que busques otro hueco, ¿qué día de esta semana te sirve? Yo mismo te lo agendo ahora."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"No estoy seguro si aplica para mi equipo"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"El programa se ajusta según el tamaño del equipo — desde grupos pequeños hasta redes hospitalarias completas. ¿Cuántas personas estarían involucradas en tu caso?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"Necesito ver el precio primero"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Sin problema. La inversión va desde los $3,000 hasta los $8,000 por cohorte, según el tamaño y alcance — pero en la llamada te armamos la cotización exacta para tu caso, sin compromiso. ¿Agendamos 20 minutos para eso?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"Tengo que consultarlo con alguien más"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Perfecto, eso es justo lo que resolvemos en la llamada — te dejamos con la información y los números listos para presentar internamente. ¿Agendamos y así llegas con todo armado a esa conversación?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"No sé si realmente lo necesito"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Entiendo. Dime algo — ¿han tenido algún incidente, inspección, o preocupación reciente que los hizo buscar esto en primer lugar?"</div>
+            <p style="font-size:12.5px; color:#5a6b80; margin:10px 0 0;">💡 Reconecta con el dolor original que lo hizo dejar sus datos.</p>
+          </div>
+        </details>
+
+        <h2><span class="step-badge">4</span>Cierre para agendar</h2>
+        <div class="say"><span class="say-label">Decir</span>"Perfecto [nombre], te propongo esto: agendamos 20-25 minutos con nuestro equipo donde revisamos tu caso específico, te explicamos cómo funciona el programa de 9 semanas, y te damos una cotización exacta. Cero compromiso de tu parte. ¿Te sirve más [opción día 1] o [opción día 2]?"</div>
+        <p style="font-size:13.5px; font-weight:700; margin:14px 0 8px;">Al colgar:</p>
+        <ol>
+          <li>Agenda la cita en el CRM (crea/actualiza la tarea de seguimiento).</li>
+          <li>Cambia el estado del lead a "Llamada agendada" si logró agendar, o deja una nota con la nueva fecha de reintento si no.</li>
+          <li>Envía confirmación por WhatsApp inmediatamente.</li>
+        </ol>
+
+        <h2><span class="step-badge">5</span>Si no contesta</h2>
+        <p style="font-size:13.5px; font-weight:700; margin:0 0 8px;">Buzón de voz:</p>
+        <div class="say"><span class="say-label">Decir</span>"Hola [nombre], soy [tu nombre] de Seguridad y Safety Hospitalaria. Vi que dejaste tu interés en el programa para tu equipo y quería darte seguimiento personalmente. Te voy a escribir por WhatsApp para coordinar."</div>
+        <p style="font-size:13.5px; font-weight:700; margin:14px 0 8px;">WhatsApp de respaldo:</p>
+        <div class="say"><span class="say-label">Decir</span>"Hola [nombre], soy [tu nombre] de Seguridad y Safety Hospitalaria. Vi que dejaste tu información interesado/a en el programa para tu equipo. Te llamé pero no te encontré — ¿tienes 20 min esta semana para platicar y ver si aplica para tu caso? Dime qué día te queda mejor."</div>
+        <p style="font-size:12.5px; color:#5a6b80; margin:10px 0 0;">⚠️ Registra el intento como actividad en el CRM aunque no haya contestado.</p>
+
+        <h2>Recordatorios rápidos</h2>
+        <ul>
+          <li>⏱️ Si el lead muestra urgencia real (incidente, auditoría, requisito legal), prioriza y ofrece el horario más próximo disponible.</li>
+          <li>🚫 Nunca mencionar documentos de política interna de ningún empleador como contenido del curso.</li>
+          <li>🗣️ Usa lenguaje neutro en género para referirte al equipo del lead, salvo que la persona use un género específico primero.</li>
+          <li>🔗 Si el lead viene de un afiliado (origen con referido), confírmalo y no lo cambies.</li>
+          <li>📝 Registra siempre la llamada o intento en el CRM antes de pasar al siguiente lead.</li>
+        </ul>
       </div>
     </div>
 
