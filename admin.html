@@ -233,7 +233,9 @@
       <button class="tab-btn active" data-tab="day-tab">Mi jornada</button>
       <button class="tab-btn" data-tab="leads-tab">Leads</button>
       <button class="tab-btn" data-tab="script-tab">Guion de ventas</button>
+      <button class="tab-btn" data-tab="postcall-script-tab">Seguimiento post-llamada</button>
       <button class="tab-btn" data-tab="followup-script-tab">Guion de seguimiento</button>
+      <button class="tab-btn" data-tab="objections-tab">Objeciones</button>
       <button class="tab-btn" data-tab="presentation-tab">Presentación</button>
       <button class="tab-btn" data-tab="admin-tab" id="admin-tab-btn" style="display:none;">Administración</button>
     </div>
@@ -281,6 +283,51 @@
           <thead><tr><th>Correo</th><th>Rol</th><th>Estado</th><th>Desde</th><th>Acciones</th></tr></thead>
           <tbody id="users-table-body"></tbody>
         </table>
+      </div>
+    </div>
+
+    <div id="postcall-script-tab" class="tab-panel">
+      <div class="script-doc">
+        <p style="font-size:12px; color:#5a6b80; margin:0 0 20px;">Uso interno del equipo de ventas.</p>
+
+        <h2>Cuándo usar este guion</h2>
+        <p style="margin:0 0 20px;">Ya tuviste la llamada de venta (pestaña "Guion de ventas") y el lead <strong>no cerró en el momento</strong> — quedó en "lo voy a pensar", esperando aprobación interna, o con la propuesta enviada sin respuesta. Este guion es para los contactos de seguimiento posteriores, hasta que cierre o se marque como perdido.</p>
+        <p class="goal">Objetivo: mantener viva la conversación con un motivo real de contacto cada vez (no "¿ya lo pensaste?" a secas), hasta lograr el cierre o una respuesta definitiva.</p>
+
+        <hr>
+
+        <h2>Antes de contactar</h2>
+        <p style="margin:0 0 20px;">Revisa en la ficha del lead qué se dijo en la última llamada: el paquete que se le presentó, la objeción específica que puso, y si ya se le envió la propuesta por escrito.</p>
+
+        <h2><span class="step-badge">1</span>Primer seguimiento (24–72 horas después)</h2>
+        <p class="goal">Objetivo: confirmar que recibió la propuesta y dar un motivo concreto para retomar, no solo "recordarle".</p>
+        <div class="say"><span class="say-label">Decir</span>"Hola [nombre], soy [tu nombre] de Seguridad y Safety Hospitalaria. Quería confirmar que te llegó bien la propuesta que te mandé con el paquete [X] — ¿la pudiste revisar?"</div>
+        <p style="font-size:13px; color:#5a6b80; margin:0 0 8px;">Si dice que sí la revisó pero no ha decidido:</p>
+        <div class="say"><span class="say-label">Decir</span>"Perfecto. ¿Qué dudas te quedaron, o qué falta para que la puedan aprobar de su lado?"</div>
+        <p style="font-size:13px; color:#5a6b80; margin:0 0 8px;">Si dice que aún no la revisó:</p>
+        <div class="say"><span class="say-label">Decir</span>"Sin problema. ¿Te sirve que agendemos una llamada corta de 10 minutos para revisarla juntos y así no se te queda pendiente?"</div>
+
+        <h2><span class="step-badge">2</span>Seguimiento intermedio (si pasó una semana sin respuesta)</h2>
+        <p class="goal">Objetivo: dar una razón nueva para escribir — no repetir el mismo mensaje.</p>
+        <div class="say"><span class="say-label">Decir</span>"Hola [nombre], sé que han estado ocupados. Te escribo porque [motivo concreto: el próximo grupo arranca pronto / quería compartirte un caso similar al que me contaste / quería ver si necesitas algo adicional para la aprobación interna]. ¿Cómo va el proceso de tu lado?"</div>
+        <p style="font-size:13px; color:#5a6b80; margin:0 0 8px;">Si menciona que sigue en proceso de aprobación interna:</p>
+        <div class="say"><span class="say-label">Decir</span>"Entendido. ¿Te ayudaría que te prepare un resumen de una página con los puntos clave para que sea más fácil presentarlo internamente?"</div>
+
+        <h2><span class="step-badge">3</span>Último seguimiento (cierre de ciclo)</h2>
+        <p class="goal">Objetivo: obtener una respuesta clara — sí, no, o una fecha concreta — en vez de dejarlo indefinido.</p>
+        <div class="say"><span class="say-label">Decir</span>"Hola [nombre], quiero ser respetuoso de tu tiempo. ¿Este programa sigue siendo algo que les interesa para los próximos meses, o prefieres que lo dejemos para más adelante? Cualquiera de las dos respuestas me sirve, solo quiero saber cómo seguir."</div>
+        <p style="font-size:13px; color:#5a6b80; margin:0 0 8px;">Si pide más tiempo con fecha concreta:</p>
+        <div class="say"><span class="say-label">Decir</span>"Perfecto, anoto que te contacto de nuevo el [fecha específica]. Mientras tanto quedo disponible si surge algo."</div>
+        <p style="font-size:13px; color:#5a6b80; margin:0 0 8px;">Si no hay interés real o no contesta después de este mensaje:</p>
+        <p style="font-size:13px; margin:0;">Marca el lead como "Perdido" en el CRM, con una nota breve del motivo. No sigas insistiendo sin una razón nueva — eso desgasta la relación para un futuro contacto.</p>
+
+        <h2>Recordatorios rápidos</h2>
+        <ul>
+          <li>📅 Cada contacto de seguimiento debe quedar registrado en el CRM con fecha y resultado, y con la próxima fecha de seguimiento si aplica.</li>
+          <li>🚫 Nunca mandes el mismo mensaje dos veces — siempre agrega algo nuevo (información, caso, fecha límite real).</li>
+          <li>⏳ Máximo 3 intentos de seguimiento post-llamada antes de marcar el lead como perdido, salvo que el propio lead pida más tiempo con fecha concreta.</li>
+          <li>🗣️ Mantén el mismo tono cálido y sin presión del guion de ventas — la meta es una respuesta clara, no forzar el cierre.</li>
+        </ul>
       </div>
     </div>
 
@@ -376,6 +423,130 @@
           <li>🔗 Si el lead viene de un afiliado (origen con referido), confírmalo y no lo cambies.</li>
           <li>📝 Registra siempre la llamada o intento en el CRM antes de pasar al siguiente lead.</li>
         </ul>
+      </div>
+    </div>
+
+    <div id="objections-tab" class="tab-panel">
+      <div class="script-doc">
+        <p style="font-size:12px; color:#5a6b80; margin:0 0 20px;">Uso interno del equipo de ventas. Consulta rápida durante la llamada — todas las objeciones de los distintos guiones, en un solo lugar.</p>
+
+        <h2>Objeciones en la llamada de venta</h2>
+
+        <details>
+          <summary>"Está muy caro" / "No tenemos presupuesto ahora"</summary>
+          <div class="objection-body">
+            <div class="say"><span class="say-label">Decir</span>"Entiendo, es una inversión real. Te pregunto algo: ¿qué les costaría a ustedes un incidente mal manejado — un robo de bebé, una agresión en urgencias que termine en demanda? La mayoría de las instituciones con las que hablamos, cuando hacen esa cuenta, ven que el costo de NO estar preparados es mucho mayor que el del programa."</div>
+            <p style="font-size:13px; margin:10px 0 6px;">Si insisten en presupuesto:</p>
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"¿Te sirve que te mandemos la propuesta por escrito para que la presentes a quien aprueba el presupuesto? Así no tienes que decidir tú solo en este momento."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"Necesito pensarlo" / "Tengo que consultarlo con mi equipo"</summary>
+          <div class="objection-body">
+            <div class="say"><span class="say-label">Decir</span>"Totalmente, tiene sentido. ¿Qué información necesitarías tener a la mano para esa conversación? Te la preparo ahora mismo para que no tengas que adivinar nada."</div>
+            <p style="font-size:12.5px; color:#5a6b80; margin:0;">⚠️ Nunca dejes la llamada sin un siguiente paso concreto (fecha de seguimiento, o la propuesta enviada con fecha de respuesta).</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Por qué no contratamos a alguien local más barato?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Claro que existen opciones más económicas, y cada quien decide qué le sirve. La diferencia aquí es que no estás pagando por un instructor cualquiera — estás pagando por protocolos probados en hospitales acreditados de Estados Unidos, y por alguien que además tiene la perspectiva de las fuerzas del orden, que es la combinación que normalmente ningún instructor local tiene."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Esto reemplaza a nuestra empresa de seguridad contratada?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"No, al contrario — esto complementa a tu equipo de seguridad actual, sea interno o contratado. Lo que hace es profesionalizarlos con protocolos específicos de hospitales, que normalmente no vienen incluidos en la capacitación general de seguridad comercial."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Es legal / está certificado oficialmente?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Es un programa de capacitación complementaria — no reemplaza ni otorga una licencia estatal, si es que su país o estado requiere alguna para el rol de seguridad. Lo que sí garantiza es que su equipo aprenda protocolos reales, probados, con un certificado de finalización del programa."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"¿Cuándo empieza el próximo grupo?"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Eso lo coordinamos directamente contigo una vez que confirmes el paquete — trabajamos las fechas según la disponibilidad de tu equipo."</div>
+          </div>
+        </details>
+
+        <hr>
+
+        <h2>Objeciones de leads que no agendaron</h2>
+
+        <details>
+          <summary>"Se me olvidó / estaba ocupado"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Totalmente entendible. En lugar de que busques otro hueco, ¿qué día de esta semana te sirve? Yo mismo te lo agendo ahora."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"No estoy seguro si aplica para mi equipo"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"El programa se ajusta según el tamaño del equipo — desde grupos pequeños hasta redes hospitalarias completas. ¿Cuántas personas estarían involucradas en tu caso?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"Necesito ver el precio primero"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Sin problema. La inversión va desde los $3,000 hasta los $8,000 por cohorte, según el tamaño y alcance — pero en la llamada te armamos la cotización exacta para tu caso, sin compromiso. ¿Agendamos 20 minutos para eso?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"Tengo que consultarlo con alguien más"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Perfecto, eso es justo lo que resolvemos en la llamada — te dejamos con la información y los números listos para presentar internamente. ¿Agendamos y así llegas con todo armado a esa conversación?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>"No sé si realmente lo necesito"</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Entiendo. Dime algo — ¿han tenido algún incidente, inspección, o preocupación reciente que los hizo buscar esto en primer lugar?"</div>
+          </div>
+        </details>
+
+        <hr>
+
+        <h2>Objeciones de seguimiento post-llamada (lead no cerró)</h2>
+
+        <details>
+          <summary>Revisó la propuesta pero no ha decidido</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Perfecto. ¿Qué dudas te quedaron, o qué falta para que la puedan aprobar de su lado?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Aún no ha revisado la propuesta</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Sin problema. ¿Te sirve que agendemos una llamada corta de 10 minutos para revisarla juntos y así no se te queda pendiente?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Sigue en proceso de aprobación interna</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Entendido. ¿Te ayudaría que te prepare un resumen de una página con los puntos clave para que sea más fácil presentarlo internamente?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Pide más tiempo sin dar fecha concreta</summary>
+          <div class="objection-body">
+            <div class="say" style="margin-bottom:0;"><span class="say-label">Decir</span>"Quiero ser respetuoso de tu tiempo. ¿Este programa sigue siendo algo que les interesa para los próximos meses, o prefieres que lo dejemos para más adelante? Cualquiera de las dos respuestas me sirve, solo quiero saber cómo seguir."</div>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -656,10 +827,7 @@
 <div class="modal-overlay" id="lead-detail-modal">
   <div class="modal-box" style="max-width:720px;">
     <button class="modal-close" data-close-modal="lead-detail-modal">&times;</button>
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-      <h3 id="ld-name">Cargando...</h3>
-      <button class="btn btn-secondary" id="ld-delete-btn" style="display:none; color:#b42318; border-color:#b42318;">Eliminar lead</button>
-    </div>
+    <h3 id="ld-name">Cargando...</h3>
     <div class="lead-top-info" id="ld-top-info"></div>
 
     <details class="card" style="margin-bottom:18px;">
@@ -709,6 +877,10 @@
 
     <h4 style="font-size:14px; color:var(--navy); margin-bottom:10px;">Historial</h4>
     <div id="ld-history"></div>
+
+    <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--tan); text-align:right;">
+      <button class="btn btn-secondary" id="ld-delete-btn" style="display:none; color:#b42318; border-color:#b42318;">Eliminar lead</button>
+    </div>
   </div>
 </div>
 
