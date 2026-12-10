@@ -107,7 +107,7 @@ export async function onRequestPost(context) {
 
     const dup = await env.DB.prepare(
       `SELECT id, name, organization, phone, email, status FROM leads
-       WHERE (${dupConditions.join(' OR ')}) ${scopeSql}
+       WHERE deleted_at IS NULL AND (${dupConditions.join(' OR ')}) ${scopeSql}
        LIMIT 1`
     ).bind(...dupParams).first();
 

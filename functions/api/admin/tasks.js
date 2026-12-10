@@ -18,7 +18,7 @@ export async function onRequestGet(context) {
             leads.phone AS lead_phone, leads.email AS lead_email
      FROM tasks
      JOIN leads ON leads.id = tasks.lead_id
-     WHERE tasks.user_id = ? AND tasks.status = 'pendiente'
+     WHERE tasks.user_id = ? AND tasks.status = 'pendiente' AND leads.deleted_at IS NULL
      ORDER BY tasks.due_at ASC`
   ).bind(targetUserId).all();
 

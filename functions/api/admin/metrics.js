@@ -18,17 +18,17 @@ export async function onRequestGet(context) {
 
   const newUncontacted = await env.DB.prepare(
     `SELECT COUNT(*) AS n FROM leads
-     WHERE status = 'nuevo' AND created_at >= datetime('now', ?) ${scopeSql}`
+     WHERE deleted_at IS NULL AND status = 'nuevo' AND created_at >= datetime('now', ?) ${scopeSql}`
   ).bind(since, ...scopeParams).first();
 
   const proposalsSent = await env.DB.prepare(
     `SELECT COUNT(*) AS n FROM leads
-     WHERE status = 'propuesta enviada' AND updated_at >= datetime('now', ?) ${scopeSql}`
+     WHERE deleted_at IS NULL AND status = 'propuesta enviada' AND updated_at >= datetime('now', ?) ${scopeSql}`
   ).bind(since, ...scopeParams).first();
 
   const won = await env.DB.prepare(
     `SELECT COUNT(*) AS n FROM leads
-     WHERE status = 'ganado' AND updated_at >= datetime('now', ?) ${scopeSql}`
+     WHERE deleted_at IS NULL AND status = 'ganado' AND updated_at >= datetime('now', ?) ${scopeSql}`
   ).bind(since, ...scopeParams).first();
 
   return jsonResponse({

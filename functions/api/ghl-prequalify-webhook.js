@@ -38,7 +38,7 @@ export async function onRequestPost(context) {
   const teamSize = (payload.team_size || payload.tamano_equipo || '').trim();
 
   const lead = await env.DB.prepare(
-    'SELECT id FROM leads WHERE lower(email) = ? ORDER BY created_at DESC LIMIT 1'
+    'SELECT id FROM leads WHERE lower(email) = ? AND deleted_at IS NULL ORDER BY created_at DESC LIMIT 1'
   ).bind(email).first();
 
   if (!lead) {

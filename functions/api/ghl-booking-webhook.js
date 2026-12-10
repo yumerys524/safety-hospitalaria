@@ -45,7 +45,7 @@ export async function onRequestPost(context) {
   const systemUserId = systemUser ? systemUser.id : null;
 
   const existing = await env.DB.prepare(
-    'SELECT id, status FROM leads WHERE lower(email) = ? ORDER BY created_at DESC LIMIT 1'
+    'SELECT id, status FROM leads WHERE lower(email) = ? AND deleted_at IS NULL ORDER BY created_at DESC LIMIT 1'
   ).bind(email).first();
 
   if (existing) {
