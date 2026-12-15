@@ -1139,15 +1139,17 @@
     showLogin();
   });
 
-  // On page load, check if there's a valid session cookie already
-  fetch('/api/admin/me').then(async (res) => {
-    if (res.status === 200) {
-      const data = await res.json();
-      showApp(data.email, data.role);
-    } else {
-      showLogin();
-    }
-  });
+  // Leave the password reset form visible when arriving from a recovery email.
+  if (!resetToken) {
+    fetch('/api/admin/me').then(async (res) => {
+      if (res.status === 200) {
+        const data = await res.json();
+        showApp(data.email, data.role);
+      } else {
+        showLogin();
+      }
+    });
+  }
 })();
 </script>
 
