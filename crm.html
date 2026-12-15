@@ -65,8 +65,8 @@
 
   .tabs{display:flex; gap:4px; margin-bottom:20px; border-bottom:2px solid var(--tan); flex-wrap:wrap;}
   .tab-btn{background:none; border:none; padding:10px 18px; font-size:14px; font-weight:700; color:#5a6b80; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; font-family:inherit;}
+  #individual-sales-tab [hidden], #presentation-two[hidden]{display:none;}
   .tab-btn.active{color:var(--navy); border-bottom-color:var(--red);}
-  #individual-sales-tab [hidden]{display:none;}
   .tab-panel{display:none;}
   .tab-panel.active{display:block;}
 
@@ -288,10 +288,15 @@
     <div id="presentation-tab" class="tab-panel">
       <div class="card" style="max-width:960px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
         <div>
-          <strong style="color:var(--navy); font-size:15px;">Presentación en slides (para compartir pantalla)</strong>
+          <strong style="color:var(--navy); font-size:15px;">Presentación 1 · Diapositivas en línea</strong>
           <p style="margin:4px 0 0; font-size:13px; color:#5a6b80;">7 diapositivas navegables con ← →. Úsala en el paso 3 del guion (Presentación del programa). También existe la versión larga de una sola página en <a href="/presentacion.html" target="_blank" rel="noopener" style="color:var(--red);">/presentacion.html</a> para enviar por link.</p>
         </div>
         <a href="/presentacion-slides.html" target="_blank" rel="noopener" class="save-btn" style="text-decoration:none; display:inline-block;">Abrir en pestaña nueva ↗</a>
+      </div>
+      <div id="presentation-two" class="card" style="max-width:960px; margin-bottom:16px;" hidden>
+        <h2 style="font-size:16px; margin:0 0 6px;">Presentación 2 · Inscripción individual</h2>
+        <p style="margin:0 0 12px;">PowerPoint de seis diapositivas para la llamada de 15 minutos.</p>
+        <a href="/api/admin/individual-sales?archivo=pptx" class="btn btn-primary">Descargar Presentación 2</a>
       </div>
       <div class="card" style="max-width:960px; padding:0; overflow:hidden;">
         <iframe src="/presentacion-slides.html" title="Presentación en slides" style="width:100%; height:75vh; min-height:560px; border:none; display:block;"></iframe>
@@ -683,65 +688,12 @@
   const userLabel = document.getElementById('user-label');
   const logoutBtn = document.getElementById('logout-btn');
 
-  const individualSalesForm = document.getElementById('individual-sales-form');
-  const individualSalesStatus = document.getElementById('individual-sales-status');
-  const individualSalesScript = document.getElementById('individual-sales-script');
-  const individualSalesDeck = document.getElementById('individual-sales-deck');
-  const individualSalesFeedback = document.getElementById('individual-sales-feedback');
-  const individualScriptInput = document.getElementById('individual-script-input');
-  const individualSalesUrl = '/api/admin/individual-sales';
-
-  async function loadIndividualSales() {
-    individualSalesStatus.hidden = false;
-    individualSalesStatus.textContent = 'Cargando recursos…';
-    individualSalesScript.textContent = '';
-    individualSalesDeck.hidden = true;
-    try {
-      const response = await fetch(individualSalesUrl, { cache: 'no-store' });
-      if (!response.ok) throw new Error('No se pudieron cargar los recursos.');
-      const { script, hasPresentation } = await response.json();
-      individualSalesStatus.hidden = hasPresentation;
-      if (!hasPresentation) individualSalesStatus.textContent = 'Todavía no se han cargado los recursos.';
-      individualSalesDeck.hidden = !hasPresentation;
-      individualSalesScript.textContent = script;
-      if (!individualScriptInput.value) individualScriptInput.value = script;
-    } catch {
-      individualSalesStatus.textContent = 'No se pudieron cargar los recursos. Vuelve a abrir la pestaña.';
-    }
-  }
-
-  individualSalesForm.addEventListener('submit', async event => {
-    event.preventDefault();
-    const button = individualSalesForm.querySelector('button');
-    button.disabled = true;
-    individualSalesFeedback.textContent = 'Guardando…';
-    try {
-      const response = await fetch(individualSalesUrl, {
-        method: 'POST',
-        body: new FormData(individualSalesForm),
-      });
-      if (response.status === 413) {
-        individualSalesFeedback.textContent = 'La presentación debe pesar como máximo 4 MB.';
-        return;
-      }
-      if (!response.ok) throw new Error('No se pudieron guardar los recursos.');
-      individualSalesForm.reset();
-      individualSalesFeedback.textContent = 'Recursos guardados.';
-      await loadIndividualSales();
-    } catch {
-      individualSalesFeedback.textContent = 'Verifica que el archivo sea .pptx y que el guion tenga texto.';
-    } finally {
-      button.disabled = false;
-    }
-  });
-
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(btn.dataset.tab).classList.add('active');
-      if (btn.dataset.tab === 'individual-sales-tab') loadIndividualSales();
       if (window.CRM && window.CRM.onTabShown) window.CRM.onTabShown(btn.dataset.tab);
     });
   });
@@ -751,19 +703,13 @@
     appScreen.style.display = 'block';
     userLabel.textContent = email;
     document.getElementById('admin-tab-btn').style.display = role === 'admin' ? '' : 'none';
-    individualSalesForm.hidden = role !== 'admin';
-    if (document.getElementById('individual-sales-tab').classList.contains('active')) loadIndividualSales();
     if (window.CRM) window.CRM.init(role);
   }
 
   function showLogin() {
     loginScreen.style.display = 'flex';
     appScreen.style.display = 'none';
-    individualSalesForm.reset();
-    individualSalesForm.hidden = true;
-    individualSalesScript.textContent = '';
-    individualSalesDeck.hidden = true;
-    individualSalesFeedback.textContent = '';
+    if (window.CRM) window.CRM.clearIndividualSales();
     document.getElementById('register-box').style.display = 'none';
     document.querySelector('#login-screen > .login-box:first-child').style.display = 'block';
   }

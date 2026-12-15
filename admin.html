@@ -65,6 +65,7 @@
 
   .tabs{display:flex; gap:4px; margin-bottom:20px; border-bottom:2px solid var(--tan); flex-wrap:wrap;}
   .tab-btn{background:none; border:none; padding:10px 18px; font-size:14px; font-weight:700; color:#5a6b80; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; font-family:inherit;}
+  #individual-sales-tab [hidden], #presentation-two[hidden]{display:none;}
   .tab-btn.active{color:var(--navy); border-bottom-color:var(--red);}
   .tab-panel{display:none;}
   .tab-panel.active{display:block;}
@@ -263,6 +264,7 @@
       <button class="tab-btn" data-tab="followup-script-tab">Guion de seguimiento</button>
       <button class="tab-btn" data-tab="objections-tab">Objeciones</button>
       <button class="tab-btn" data-tab="presentation-tab">Presentación</button>
+      <button class="tab-btn" data-tab="individual-sales-tab">Venta individual</button>
       <button class="tab-btn" data-tab="admin-tab" id="admin-tab-btn" style="display:none;">Administración</button>
     </div>
 
@@ -579,14 +581,41 @@
     <div id="presentation-tab" class="tab-panel">
       <div class="card" style="max-width:960px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
         <div>
-          <strong style="color:var(--navy); font-size:15px;">Presentación en slides (para compartir pantalla)</strong>
+          <strong style="color:var(--navy); font-size:15px;">Presentación 1 · Diapositivas en línea</strong>
           <p style="margin:4px 0 0; font-size:13px; color:#5a6b80;">7 diapositivas navegables con ← →. Úsala en el paso 3 del guion (Presentación del programa). También existe la versión larga de una sola página en <a href="/presentacion.html" target="_blank" rel="noopener" style="color:var(--red);">/presentacion.html</a> para enviar por link.</p>
         </div>
         <a href="/presentacion-slides.html" target="_blank" rel="noopener" class="save-btn" style="text-decoration:none; display:inline-block;">Abrir en pestaña nueva ↗</a>
       </div>
+      <div id="presentation-two" class="card" style="max-width:960px; margin-bottom:16px;" hidden>
+        <h2 style="font-size:16px; margin:0 0 6px;">Presentación 2 · Inscripción individual</h2>
+        <p style="margin:0 0 12px;">PowerPoint de seis diapositivas para la llamada de 15 minutos.</p>
+        <a href="/api/admin/individual-sales?archivo=pptx" class="btn btn-primary">Descargar Presentación 2</a>
+      </div>
       <div class="card" style="max-width:960px; padding:0; overflow:hidden;">
         <iframe src="/presentacion-slides.html" title="Presentación en slides" style="width:100%; height:75vh; min-height:560px; border:none; display:block;"></iframe>
       </div>
+    </div>
+
+    <div id="individual-sales-tab" class="tab-panel">
+      <div class="card" style="max-width:960px; margin-bottom:16px;">
+        <h2 style="margin:0 0 12px;">Llamada de inscripción individual</h2>
+        <p id="individual-sales-status" role="status">Cargando recursos…</p>
+        <a id="individual-sales-deck" href="/api/admin/individual-sales?archivo=pptx" class="btn btn-primary" hidden>Descargar PowerPoint</a>
+        <div id="individual-sales-script" style="white-space:pre-wrap; margin-top:16px;"></div>
+      </div>
+      <form id="individual-sales-form" class="card" style="max-width:960px;" hidden>
+        <h3 style="margin:0 0 12px;">Actualizar recursos</h3>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="individual-deck-file">Presentación de PowerPoint (máximo 4 MB)</label>
+          <input id="individual-deck-file" name="presentation" type="file" accept=".pptx" required>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="individual-script-input">Guion de ventas</label>
+          <textarea id="individual-script-input" name="script" rows="8" maxlength="12000" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar recursos</button>
+        <p id="individual-sales-feedback" role="status" style="margin-top:12px;"></p>
+      </form>
     </div>
 
     <div id="script-tab" class="tab-panel">
@@ -982,6 +1011,7 @@
   function showLogin() {
     loginScreen.style.display = 'flex';
     appScreen.style.display = 'none';
+    if (window.CRM) window.CRM.clearIndividualSales();
     document.getElementById('register-box').style.display = 'none';
     document.getElementById('forgot-box').style.display = 'none';
     document.getElementById('reset-box').style.display = 'none';

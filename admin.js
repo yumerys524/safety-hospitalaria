@@ -1,6 +1,5 @@
 // CRM v2 — Mi jornada, Leads (lista/tablero), ficha de lead, administración.
-// Exposes window.CRM = { init(role), onTabShown(tabId) } for admin.html's
-// inline login/tabs script to call once a session is confirmed.
+// Shared behavior for the CRM login and tabs in admin.html and crm.html.
 (function () {
   const STATUSES = ['nuevo', 'contactado', 'llamada agendada', 'propuesta enviada', 'ganado', 'perdido'];
   const ACTION_LABELS = {
@@ -651,11 +650,69 @@
     }
   });
 
+  const individualSalesForm = document.getElementById('individual-sales-form');
+  const individualSalesStatus = document.getElementById('individual-sales-status');
+  const individualSalesScript = document.getElementById('individual-sales-script');
+  const individualSalesDeck = document.getElementById('individual-sales-deck');
+  const presentationTwo = document.getElementById('presentation-two');
+  const individualSalesFeedback = document.getElementById('individual-sales-feedback');
+  const individualScriptInput = document.getElementById('individual-script-input');
+  const individualSalesUrl = '/api/admin/individual-sales';
+
+  async function loadIndividualSales() {
+    individualSalesStatus.hidden = false;
+    individualSalesStatus.textContent = 'Cargando recursos…';
+    individualSalesScript.textContent = '';
+    individualSalesDeck.hidden = true;
+    presentationTwo.hidden = true;
+    try {
+      const response = await fetch(individualSalesUrl, { cache: 'no-store' });
+      if (!response.ok) throw new Error('No se pudieron cargar los recursos.');
+      const { script, hasPresentation } = await response.json();
+      individualSalesStatus.hidden = hasPresentation;
+      if (!hasPresentation) individualSalesStatus.textContent = 'Todavía no se han cargado los recursos.';
+      individualSalesDeck.hidden = !hasPresentation;
+      presentationTwo.hidden = !hasPresentation;
+      individualSalesScript.textContent = script;
+      if (!individualScriptInput.value) individualScriptInput.value = script;
+    } catch {
+      individualSalesStatus.textContent = 'No se pudieron cargar los recursos. Vuelve a abrir la pestaña.';
+    }
+  }
+
+  individualSalesForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = individualSalesForm.querySelector('button');
+    button.disabled = true;
+    individualSalesFeedback.textContent = 'Guardando…';
+    try {
+      const response = await fetch(individualSalesUrl, {
+        method: 'POST',
+        body: new FormData(individualSalesForm),
+      });
+      if (response.status === 413) {
+        individualSalesFeedback.textContent = 'La presentación debe pesar como máximo 4 MB.';
+        return;
+      }
+      if (!response.ok) throw new Error('No se pudieron guardar los recursos.');
+      individualSalesForm.reset();
+      individualSalesFeedback.textContent = 'Recursos guardados.';
+      await loadIndividualSales();
+    } catch {
+      individualSalesFeedback.textContent = 'Verifica que el archivo sea .pptx y que el guion tenga texto.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   // ===================== Public API =====================
 
   window.CRM = {
     init(role) {
       currentRole = role;
+      individualSalesForm.hidden = role !== 'admin';
+      const resourceTab = document.querySelector('#individual-sales-tab.active, #presentation-tab.active');
+      if (resourceTab) loadIndividualSales();
       loadDay();
       loadLeads();
       if (role === 'admin') {
@@ -668,6 +725,15 @@
       if (tabId === 'day-tab') loadDay();
       if (tabId === 'leads-tab') loadLeads();
       if (tabId === 'admin-tab') loadUsers();
+      if (tabId === 'individual-sales-tab' || tabId === 'presentation-tab') loadIndividualSales();
+    },
+    clearIndividualSales() {
+      individualSalesForm.reset();
+      individualSalesForm.hidden = true;
+      individualSalesScript.textContent = '';
+      individualSalesDeck.hidden = true;
+      individualSalesFeedback.textContent = '';
+      presentationTwo.hidden = true;
     },
   };
 })();
