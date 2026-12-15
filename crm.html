@@ -66,6 +66,7 @@
   .tabs{display:flex; gap:4px; margin-bottom:20px; border-bottom:2px solid var(--tan); flex-wrap:wrap;}
   .tab-btn{background:none; border:none; padding:10px 18px; font-size:14px; font-weight:700; color:#5a6b80; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; font-family:inherit;}
   .tab-btn.active{color:var(--navy); border-bottom-color:var(--red);}
+  #individual-sales-tab [hidden]{display:none;}
   .tab-panel{display:none;}
   .tab-panel.active{display:block;}
 
@@ -234,6 +235,7 @@
       <button class="tab-btn" data-tab="leads-tab">Leads</button>
       <button class="tab-btn" data-tab="script-tab">Guion de ventas</button>
       <button class="tab-btn" data-tab="presentation-tab">Presentación</button>
+      <button class="tab-btn" data-tab="individual-sales-tab">Venta individual</button>
       <button class="tab-btn" data-tab="admin-tab" id="admin-tab-btn" style="display:none;">Administración</button>
     </div>
 
@@ -294,6 +296,28 @@
       <div class="card" style="max-width:960px; padding:0; overflow:hidden;">
         <iframe src="/presentacion-slides.html" title="Presentación en slides" style="width:100%; height:75vh; min-height:560px; border:none; display:block;"></iframe>
       </div>
+    </div>
+
+    <div id="individual-sales-tab" class="tab-panel">
+      <div class="card" style="max-width:960px; margin-bottom:16px;">
+        <h2 style="margin:0 0 12px;">Llamada de inscripción individual</h2>
+        <p id="individual-sales-status" role="status">Cargando recursos…</p>
+        <a id="individual-sales-deck" href="/api/admin/individual-sales?archivo=pptx" class="btn btn-primary" hidden>Descargar PowerPoint</a>
+        <div id="individual-sales-script" style="white-space:pre-wrap; margin-top:16px;"></div>
+      </div>
+      <form id="individual-sales-form" class="card" style="max-width:960px;" hidden>
+        <h3 style="margin:0 0 12px;">Actualizar recursos</h3>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="individual-deck-file">Presentación de PowerPoint (máximo 4 MB)</label>
+          <input id="individual-deck-file" name="presentation" type="file" accept=".pptx" required>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="individual-script-input">Guion de ventas</label>
+          <textarea id="individual-script-input" name="script" rows="8" maxlength="12000" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar recursos</button>
+        <p id="individual-sales-feedback" role="status" style="margin-top:12px;"></p>
+      </form>
     </div>
 
     <div id="script-tab" class="tab-panel">
@@ -659,12 +683,65 @@
   const userLabel = document.getElementById('user-label');
   const logoutBtn = document.getElementById('logout-btn');
 
+  const individualSalesForm = document.getElementById('individual-sales-form');
+  const individualSalesStatus = document.getElementById('individual-sales-status');
+  const individualSalesScript = document.getElementById('individual-sales-script');
+  const individualSalesDeck = document.getElementById('individual-sales-deck');
+  const individualSalesFeedback = document.getElementById('individual-sales-feedback');
+  const individualScriptInput = document.getElementById('individual-script-input');
+  const individualSalesUrl = '/api/admin/individual-sales';
+
+  async function loadIndividualSales() {
+    individualSalesStatus.hidden = false;
+    individualSalesStatus.textContent = 'Cargando recursos…';
+    individualSalesScript.textContent = '';
+    individualSalesDeck.hidden = true;
+    try {
+      const response = await fetch(individualSalesUrl, { cache: 'no-store' });
+      if (!response.ok) throw new Error('No se pudieron cargar los recursos.');
+      const { script, hasPresentation } = await response.json();
+      individualSalesStatus.hidden = hasPresentation;
+      if (!hasPresentation) individualSalesStatus.textContent = 'Todavía no se han cargado los recursos.';
+      individualSalesDeck.hidden = !hasPresentation;
+      individualSalesScript.textContent = script;
+      if (!individualScriptInput.value) individualScriptInput.value = script;
+    } catch {
+      individualSalesStatus.textContent = 'No se pudieron cargar los recursos. Vuelve a abrir la pestaña.';
+    }
+  }
+
+  individualSalesForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = individualSalesForm.querySelector('button');
+    button.disabled = true;
+    individualSalesFeedback.textContent = 'Guardando…';
+    try {
+      const response = await fetch(individualSalesUrl, {
+        method: 'POST',
+        body: new FormData(individualSalesForm),
+      });
+      if (response.status === 413) {
+        individualSalesFeedback.textContent = 'La presentación debe pesar como máximo 4 MB.';
+        return;
+      }
+      if (!response.ok) throw new Error('No se pudieron guardar los recursos.');
+      individualSalesForm.reset();
+      individualSalesFeedback.textContent = 'Recursos guardados.';
+      await loadIndividualSales();
+    } catch {
+      individualSalesFeedback.textContent = 'Verifica que el archivo sea .pptx y que el guion tenga texto.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'individual-sales-tab') loadIndividualSales();
       if (window.CRM && window.CRM.onTabShown) window.CRM.onTabShown(btn.dataset.tab);
     });
   });
@@ -674,12 +751,19 @@
     appScreen.style.display = 'block';
     userLabel.textContent = email;
     document.getElementById('admin-tab-btn').style.display = role === 'admin' ? '' : 'none';
+    individualSalesForm.hidden = role !== 'admin';
+    if (document.getElementById('individual-sales-tab').classList.contains('active')) loadIndividualSales();
     if (window.CRM) window.CRM.init(role);
   }
 
   function showLogin() {
     loginScreen.style.display = 'flex';
     appScreen.style.display = 'none';
+    individualSalesForm.reset();
+    individualSalesForm.hidden = true;
+    individualSalesScript.textContent = '';
+    individualSalesDeck.hidden = true;
+    individualSalesFeedback.textContent = '';
     document.getElementById('register-box').style.display = 'none';
     document.querySelector('#login-screen > .login-box:first-child').style.display = 'block';
   }
