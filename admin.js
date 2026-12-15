@@ -655,6 +655,13 @@
   const individualSalesScript = document.getElementById('individual-sales-script');
   const individualSalesDeck = document.getElementById('individual-sales-deck');
   const presentationTwo = document.getElementById('presentation-two');
+  const previewForm = document.getElementById('individual-preview-form');
+  const previewFeedback = document.getElementById('individual-preview-feedback');
+  const onlineLinks = [
+    document.getElementById('presentation-two-online'),
+    document.getElementById('presentation-two-preview'),
+    document.getElementById('individual-sales-online'),
+  ];
   const individualSalesFeedback = document.getElementById('individual-sales-feedback');
   const individualScriptInput = document.getElementById('individual-script-input');
   const individualSalesUrl = '/api/admin/individual-sales';
@@ -668,11 +675,12 @@
     try {
       const response = await fetch(individualSalesUrl, { cache: 'no-store' });
       if (!response.ok) throw new Error('No se pudieron cargar los recursos.');
-      const { script, hasPresentation } = await response.json();
+      const { script, hasPresentation, hasPreview } = await response.json();
       individualSalesStatus.hidden = hasPresentation;
       if (!hasPresentation) individualSalesStatus.textContent = 'Todavía no se han cargado los recursos.';
       individualSalesDeck.hidden = !hasPresentation;
       presentationTwo.hidden = !hasPresentation;
+      for (const link of onlineLinks) link.hidden = !hasPreview;
       individualSalesScript.textContent = script;
       if (!individualScriptInput.value) individualScriptInput.value = script;
     } catch {
@@ -705,12 +713,35 @@
     }
   });
 
+  previewForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = previewForm.querySelector('button');
+    button.disabled = true;
+    previewFeedback.textContent = 'Guardando diapositivas…';
+    try {
+      const response = await fetch(individualSalesUrl, {
+        method: 'POST',
+        body: new FormData(previewForm),
+      });
+      if (!response.ok) throw new Error('No se pudo guardar la vista en línea.');
+      previewForm.reset();
+      previewFeedback.textContent = 'Vista en línea guardada.';
+      await loadIndividualSales();
+      document.querySelector('#presentation-two-preview iframe').src = '/presentacion-individual.html';
+    } catch {
+      previewFeedback.textContent = 'No se pudo guardar la vista en línea. Verifica el archivo .webp.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   // ===================== Public API =====================
 
   window.CRM = {
     init(role) {
       currentRole = role;
       individualSalesForm.hidden = role !== 'admin';
+      previewForm.hidden = role !== 'admin';
       const resourceTab = document.querySelector('#individual-sales-tab.active, #presentation-tab.active');
       if (resourceTab) loadIndividualSales();
       loadDay();
@@ -733,6 +764,10 @@
       individualSalesScript.textContent = '';
       individualSalesDeck.hidden = true;
       individualSalesFeedback.textContent = '';
+      previewForm.reset();
+      previewForm.hidden = true;
+      previewFeedback.textContent = '';
+      for (const link of onlineLinks) link.hidden = true;
       presentationTwo.hidden = true;
     },
   };

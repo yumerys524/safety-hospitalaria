@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Presentación 2 · Seguridad y Safety Hospitalaria</title>
+<link rel="icon" href="/logo.png">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    background: #0b1929;
+    color: #fff;
+    font: 16px system-ui, sans-serif;
+  }
+  main { display: grid; place-items: center; min-height: 0; }
+  #frame {
+    position: relative;
+    overflow: hidden;
+    width: min(100vw, (100dvh - 68px) * 16 / 9);
+    aspect-ratio: 16 / 9;
+  }
+  #slides { position: absolute; inset-inline: 0; width: 100%; height: 600%; }
+  [hidden] { display: none !important; }
+  #status { padding: 1rem; }
+  nav { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 10px; min-height: 68px; }
+  button {
+    font: inherit;
+    color: #fff;
+    background: #163a59;
+    border: 1px solid #7494af;
+    border-radius: 6px;
+    min-height: 42px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 3px solid #b7e6e0; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <p id="status" role="status">Cargando diapositivas…</p>
+  <div id="frame" hidden>
+    <img id="slides" alt="">
+  </div>
+</main>
+<nav aria-label="Navegación de diapositivas" id="controls" hidden>
+  <button type="button" id="previous">← Anterior</button>
+  <span id="position" aria-live="polite"></span>
+  <button type="button" id="next">Siguiente →</button>
+</nav>
+<script>
+  const titles = [
+    'Seguridad y Safety Hospitalaria. Qué aprenderás en el programa.',
+    'Prevención y control de acceso. Rol de seguridad, evaluación de riesgos y acceso por zonas.',
+    'Violencia y emergencias hospitalarias. Prevención, códigos de emergencia y seguridad infantil.',
+    'Coordinación y manejo de incidentes. Casos especiales, reporte y mejora continua.',
+    'Caso hipotético. Un visitante se altera en recepción.',
+    '¿Qué te gustaría fortalecer primero? Nueve semanas de formación con certificado de finalización.',
+  ];
+  const slides = document.getElementById('slides');
+  const frame = document.getElementById('frame');
+  const status = document.getElementById('status');
+  const controls = document.getElementById('controls');
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  const position = document.getElementById('position');
+  let index = 0;
+
+  function showSlide(number) {
+    index = Math.max(0, Math.min(titles.length - 1, number));
+    slides.style.top = `${-index * 100}%`;
+    slides.alt = titles[index];
+    position.textContent = `${index + 1} / ${titles.length}`;
+    previous.disabled = index === 0;
+    next.disabled = index === titles.length - 1;
+  }
+
+  previous.addEventListener('click', () => showSlide(index - 1));
+  next.addEventListener('click', () => showSlide(index + 1));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showSlide(index + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  slides.addEventListener('load', () => {
+    status.hidden = true;
+    frame.hidden = false;
+    controls.hidden = false;
+    showSlide(0);
+  });
+  slides.addEventListener('error', () => {
+    status.textContent = 'La vista en línea no está disponible. Abre el CRM y verifica tu sesión.';
+  });
+  slides.src = '/api/admin/individual-sales?archivo=diapositivas';
+</script>
+</body>
+</html>

@@ -4,6 +4,7 @@ const endpointName = 'Seguridad-y-Safety-Hospitalaria.pptx';
 const type = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const maxDeckSize = 4 * 1024 * 1024;
 const maxScriptSize = 32 * 1024;
+const maxPreviewSize = 1024 * 1024;
 const chunkSize = 512 * 1024;
 const privateHeaders = { 'Cache-Control': 'private, no-store' };
 
@@ -17,24 +18,40 @@ export async function onRequestGet({ request, env }) {
   const session = await getSession(request, env);
   if (!session) return jsonResponse({ ok: false, error: 'unauthorized' }, 401);
 
-  const download = new URL(request.url).searchParams.get('archivo') === 'pptx';
+  const fileKind = new URL(request.url).searchParams.get('archivo');
+  const download = fileKind === 'pptx';
+  const preview = fileKind === 'diapositivas';
   const table = await env.DB.prepare(
     "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'individual_sales_resources'"
   ).first();
   if (!table) {
-    return download
+    return download || preview
       ? jsonResponse({ ok: false, error: 'not_found' }, 404)
-      : resourceResponse({ ok: true, script: '', hasPresentation: false });
+      : resourceResponse({ ok: true, script: '', hasPresentation: false, hasPreview: false });
+  }
+
+  if (preview) {
+    const row = await env.DB.prepare(
+      'SELECT text FROM individual_sales_resources WHERE part = -1'
+    ).first();
+    if (!row) return jsonResponse({ ok: false, error: 'not_found' }, 404);
+    const bytes = Uint8Array.from(atob(row.text), char => char.charCodeAt(0));
+    return new Response(bytes, {
+      headers: { ...privateHeaders, 'Content-Type': 'image/webp', 'X-Content-Type-Options': 'nosniff' },
+    });
   }
 
   if (!download) {
     const script = await env.DB.prepare(
-      'SELECT text FROM individual_sales_resources WHERE part = 0'
+      `SELECT text,
+              EXISTS(SELECT 1 FROM individual_sales_resources WHERE part = -1) AS has_preview
+       FROM individual_sales_resources WHERE part = 0`
     ).first();
     return resourceResponse({
       ok: true,
       script: script?.text || '',
       hasPresentation: !!script,
+      hasPreview: !!script?.has_preview,
     });
   }
 
@@ -53,6 +70,12 @@ export async function onRequestGet({ request, env }) {
   });
 }
 
+function ensureResourcesTable(db) {
+  return db.prepare(
+    'CREATE TABLE IF NOT EXISTS individual_sales_resources (part INTEGER PRIMARY KEY, text TEXT NOT NULL)'
+  ).run();
+}
+
 export async function onRequestPost({ request, env }) {
   const session = await getSession(request, env);
   const denied = requireAdmin(session);
@@ -65,6 +88,26 @@ export async function onRequestPost({ request, env }) {
   }
 
   const form = await request.formData().catch(() => null);
+  if (form?.has('preview')) {
+    const image = form.get('preview');
+    if (!(image instanceof File) || image.size < 12 || image.size > maxPreviewSize) {
+      return jsonResponse({ ok: false, error: 'invalid_preview' }, 400);
+    }
+    const bytes = new Uint8Array(await image.arrayBuffer());
+    const header = new TextDecoder().decode(bytes.subarray(0, 12));
+    if (!header.startsWith('RIFF') || header.slice(8) !== 'WEBP') {
+      return jsonResponse({ ok: false, error: 'invalid_preview' }, 400);
+    }
+    const encoded = btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
+    await ensureResourcesTable(env.DB);
+    const saved = await env.DB.prepare(
+      `INSERT INTO individual_sales_resources (part, text)
+       SELECT -1, ? WHERE EXISTS (SELECT 1 FROM individual_sales_resources WHERE part = 0)
+       ON CONFLICT(part) DO UPDATE SET text = excluded.text`
+    ).bind(encoded).run();
+    if (!saved.meta.changes) return jsonResponse({ ok: false, error: 'not_found' }, 404);
+    return resourceResponse({ ok: true });
+  }
   const file = form?.get('presentation');
   const script = form?.get('script');
   if (!(file instanceof File) || !file.name.toLowerCase().endsWith('.pptx') ||
@@ -79,9 +122,7 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ ok: false, error: 'invalid_resources' }, 400);
   }
 
-  await env.DB.prepare(
-    'CREATE TABLE IF NOT EXISTS individual_sales_resources (part INTEGER PRIMARY KEY, text TEXT NOT NULL)'
-  ).run();
+  await ensureResourcesTable(env.DB);
   const insert = env.DB.prepare('INSERT INTO individual_sales_resources (part, text) VALUES (?, ?)');
   const statements = [
     env.DB.prepare('DELETE FROM individual_sales_resources'),

@@ -65,7 +65,7 @@
 
   .tabs{display:flex; gap:4px; margin-bottom:20px; border-bottom:2px solid var(--tan); flex-wrap:wrap;}
   .tab-btn{background:none; border:none; padding:10px 18px; font-size:14px; font-weight:700; color:#5a6b80; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; font-family:inherit;}
-  #individual-sales-tab [hidden], #presentation-two[hidden]{display:none;}
+  #individual-sales-tab [hidden], #presentation-two[hidden], #presentation-two [hidden]{display:none;}
   .tab-btn.active{color:var(--navy); border-bottom-color:var(--red);}
   .tab-panel{display:none;}
   .tab-panel.active{display:block;}
@@ -589,7 +589,12 @@
       <div id="presentation-two" class="card" style="max-width:960px; margin-bottom:16px;" hidden>
         <h2 style="font-size:16px; margin:0 0 6px;">Presentación 2 · Inscripción individual</h2>
         <p style="margin:0 0 12px;">PowerPoint de seis diapositivas para la llamada de 15 minutos.</p>
-        <a href="/api/admin/individual-sales?archivo=pptx" class="btn btn-primary">Descargar Presentación 2</a>
+        <a id="presentation-two-online" href="/presentacion-individual.html" target="_blank" rel="noopener" class="btn btn-primary" hidden>Abrir Presentación 2 ↗</a>
+        <a href="/api/admin/individual-sales?archivo=pptx" class="btn">Descargar PowerPoint</a>
+        <details id="presentation-two-preview" style="margin-top:12px;" hidden>
+          <summary>Ver diapositivas aquí</summary>
+          <iframe src="/presentacion-individual.html" title="Presentación 2 · Inscripción individual" loading="lazy" allowfullscreen style="display:block; width:100%; height:65vh; min-height:320px; border:0; margin-top:12px;"></iframe>
+        </details>
       </div>
       <div class="card" style="max-width:960px; padding:0; overflow:hidden;">
         <iframe src="/presentacion-slides.html" title="Presentación en slides" style="width:100%; height:75vh; min-height:560px; border:none; display:block;"></iframe>
@@ -600,6 +605,7 @@
       <div class="card" style="max-width:960px; margin-bottom:16px;">
         <h2 style="margin:0 0 12px;">Llamada de inscripción individual</h2>
         <p id="individual-sales-status" role="status">Cargando recursos…</p>
+        <a id="individual-sales-online" href="/presentacion-individual.html" target="_blank" rel="noopener" class="btn btn-primary" hidden>Ver presentación en línea ↗</a>
         <a id="individual-sales-deck" href="/api/admin/individual-sales?archivo=pptx" class="btn btn-primary" hidden>Descargar PowerPoint</a>
         <div id="individual-sales-script" style="white-space:pre-wrap; margin-top:16px;"></div>
       </div>
@@ -615,6 +621,15 @@
         </div>
         <button type="submit" class="btn btn-primary">Guardar recursos</button>
         <p id="individual-sales-feedback" role="status" style="margin-top:12px;"></p>
+      </form>
+      <form id="individual-preview-form" class="card" style="max-width:960px; margin-top:16px;" hidden>
+        <h3 style="margin:0 0 12px;">Vista en línea</h3>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="individual-preview-file">Diapositivas de Presentación 2 (.webp)</label>
+          <input id="individual-preview-file" name="preview" type="file" accept="image/webp,.webp" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar vista en línea</button>
+        <p id="individual-preview-feedback" role="status" style="margin-top:12px;"></p>
       </form>
     </div>
 
@@ -980,7 +995,7 @@
   </div>
 </div>
 
-<script src="admin.js?v=fd36c5ed5fe2"></script>
+<script src="admin.js?v=c97dbfdc4738"></script>
 <script>
 (function(){
   const loginScreen = document.getElementById('login-screen');
