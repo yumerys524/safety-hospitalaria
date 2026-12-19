@@ -69,9 +69,8 @@ export async function onRequestGet(context) {
   return jsonResponse({ ok: true, leads: results });
 }
 
-// POST /api/admin/leads — create a lead. Only name + one contact method
-// (phone or email) are required; everything else is optional. New leads are
-// owned by whoever creates them.
+// POST /api/admin/leads — create a lead. Only name + phone are required;
+// everything else is optional. New leads are owned by whoever creates them.
 export async function onRequestPost(context) {
   const { request, env } = context;
   const session = await getSession(request, env);
@@ -89,7 +88,7 @@ export async function onRequestPost(context) {
   const email = (body.email || '').trim();
 
   if (!name) return jsonResponse({ ok: false, error: 'missing_name' }, 400);
-  if (!phone && !email) return jsonResponse({ ok: false, error: 'missing_contact' }, 400);
+  if (!phone) return jsonResponse({ ok: false, error: 'missing_phone' }, 400);
 
   const leadType = VALID_TYPES.includes(body.leadType) ? body.leadType : 'individual';
 

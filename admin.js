@@ -408,7 +408,7 @@
     const payload = collectNewLeadPayload(false);
 
     if (!payload.name) { feedback.textContent = 'El nombre es obligatorio.'; return; }
-    if (!payload.phone && !payload.email) { feedback.textContent = 'Necesitas al menos un teléfono o correo.'; return; }
+    if (!payload.phone) { feedback.textContent = 'El teléfono es obligatorio.'; return; }
 
     const data = await api('/api/admin/leads', { method: 'POST', body: JSON.stringify(payload) });
     if (data.duplicate) {
