@@ -587,6 +587,7 @@
         </td>
         <td><span class="pill ${u.active ? 'pill-active' : 'pill-inactive'}">${u.active ? 'Activo' : 'Inactivo'}</span></td>
         <td>${fmtDateTime(u.created_at)}</td>
+        <td>${u.last_login_at ? fmtDateTime(u.last_login_at) : '— nunca ha entrado —'}</td>
         <td class="btn-row">
           <button class="btn btn-secondary btn-toggle-active" data-user-id="${u.id}" data-active="${u.active}">${u.active ? 'Desactivar' : 'Activar'}</button>
           ${!u.active ? `

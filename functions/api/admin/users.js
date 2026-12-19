@@ -8,7 +8,7 @@ export async function onRequestGet(context) {
   if (denied) return denied;
 
   const { results } = await env.DB.prepare(
-    'SELECT id, email, role, active, created_at FROM users ORDER BY created_at ASC'
+    'SELECT id, email, role, active, created_at, last_login_at FROM users ORDER BY created_at ASC'
   ).all();
 
   return jsonResponse({ ok: true, users: results });

@@ -42,6 +42,8 @@ export async function verifyLogin(email, password, env) {
   const passwordHash = await sha256Hex(password);
   if (passwordHash !== user.password_hash) return null;
 
+  await env.DB.prepare("UPDATE users SET last_login_at = datetime('now') WHERE id = ?").bind(user.id).run();
+
   const tokenHash = await sha256Hex(`${user.id}:${user.password_hash}`);
   return { token: `${user.id}:${tokenHash}`, role: user.role, email: user.email };
 }
