@@ -141,6 +141,10 @@
         <input type="email" id="q-email" required autocomplete="email">
       </div>
       <div class="field">
+        <label for="q-telefono">Número de teléfono</label>
+        <input type="tel" id="q-telefono" required autocomplete="tel">
+      </div>
+      <div class="field">
         <label for="q-tamano">Tamaño del equipo a capacitar</label>
         <select id="q-tamano" required>
           <option value="" disabled selected>Seleccione una opción</option>
@@ -161,6 +165,7 @@
         var nombre = document.getElementById('q-nombre').value.trim();
         var institucion = document.getElementById('q-institucion').value.trim();
         var email = document.getElementById('q-email').value.trim();
+        var telefono = document.getElementById('q-telefono').value.trim();
         var tamano = document.getElementById('q-tamano').value;
 
         var notas = 'Institución: ' + institucion + ' | Tamaño del equipo: ' + tamano;
@@ -168,6 +173,7 @@
         var baseUrl = 'https://api.leadconnectorhq.com/widget/bookings/yumerys-jimenez-7796';
         baseUrl += '?name=' + encodeURIComponent(nombre);
         baseUrl += '&email=' + encodeURIComponent(email);
+        baseUrl += '&phone=' + encodeURIComponent(telefono);
         baseUrl += '&notes=' + encodeURIComponent(notas);
 
         // Best-effort: send the qualification lead to the backend (GHL), same
@@ -179,6 +185,7 @@
             name: nombre,
             organization: institucion,
             email: email,
+            phone: telefono,
             teamSize: tamano,
             source: 'agenda-qualify-form',
           }),

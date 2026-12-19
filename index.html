@@ -367,6 +367,10 @@
         <input type="email" id="q-email" required autocomplete="email">
       </div>
       <div class="field">
+        <label for="q-telefono" data-i18n="qLabelPhone">Número de teléfono</label>
+        <input type="tel" id="q-telefono" required autocomplete="tel">
+      </div>
+      <div class="field">
         <label for="q-tamano" data-i18n="qLabelSize">Tamaño del equipo a capacitar</label>
         <select id="q-tamano" required>
           <option value="" disabled selected data-i18n="qOptSelect">Seleccione una opción</option>
@@ -387,6 +391,7 @@
         var nombre = document.getElementById('q-nombre').value.trim();
         var institucion = document.getElementById('q-institucion').value.trim();
         var email = document.getElementById('q-email').value.trim();
+        var telefono = document.getElementById('q-telefono').value.trim();
         var tamano = document.getElementById('q-tamano').value;
 
         var notas = 'Institución: ' + institucion + ' | Tamaño del equipo: ' + tamano;
@@ -394,6 +399,7 @@
         var baseUrl = 'https://api.leadconnectorhq.com/widget/bookings/yumerys-jimenez-7796';
         baseUrl += '?name=' + encodeURIComponent(nombre);
         baseUrl += '&email=' + encodeURIComponent(email);
+        baseUrl += '&phone=' + encodeURIComponent(telefono);
         baseUrl += '&notes=' + encodeURIComponent(notas);
 
         fetch('/api/lead', {
@@ -403,6 +409,7 @@
             name: nombre,
             organization: institucion,
             email: email,
+            phone: telefono,
             teamSize: tamano,
             source: 'index-qualify-form',
           }),
@@ -645,6 +652,7 @@
     qLabelName: 'Full name',
     qLabelInst: 'Institution name',
     qLabelEmail: 'Email',
+    qLabelPhone: 'Phone number',
     qLabelSize: 'Team size to train',
     qOptSelect: 'Select an option',
     qOpt1: '1–10 people',
