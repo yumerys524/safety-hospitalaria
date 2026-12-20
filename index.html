@@ -394,6 +394,8 @@
         var telefono = document.getElementById('q-telefono').value.trim();
         var tamano = document.getElementById('q-tamano').value;
 
+        if (!nombre || !email || !telefono) { return; }
+
         var notas = 'Institución: ' + institucion + ' | Tamaño del equipo: ' + tamano;
 
         var baseUrl = 'https://api.leadconnectorhq.com/widget/bookings/yumerys-jimenez-7796';
