@@ -265,6 +265,8 @@
       <button class="tab-btn" data-tab="objections-tab">Objeciones</button>
       <button class="tab-btn" data-tab="presentation-tab">Presentación</button>
       <button class="tab-btn" data-tab="individual-sales-tab">Venta individual</button>
+      <button class="tab-btn" data-tab="precall-individual-tab">Precall individual</button>
+      <button class="tab-btn" data-tab="precall-institutional-tab">Precall institucional</button>
       <button class="tab-btn" data-tab="admin-tab" id="admin-tab-btn" style="display:none;">Administración</button>
     </div>
 
@@ -647,15 +649,33 @@
       </form>
     </div>
 
-    <div id="script-tab" class="tab-panel">
+    <div id="precall-individual-tab" class="tab-panel">
       <div class="script-doc">
-        <p style="font-size:12px; color:#5a6b80; margin:0 0 20px;">Uso interno del equipo de ventas.</p>
+        <h2>Guion de precall individual</h2>
+        <div id="precall-individual-script" style="white-space:pre-wrap;">GUION DE PRECALL · ANTES DE LA VIDEOLLAMADA
+Seguridad y Safety Hospitalaria · 3 a 5 minutos
 
-        <h2>Antes de la llamada</h2>
-        <p style="margin:0 0 20px;">Revisa en el CRM (pestaña Leads) los datos que el lead ya dejó en el formulario: nombre, institución, tamaño del equipo. Entra con esa información ya en mente — no se la vuelvas a preguntar como si no supieras nada.</p>
+Hola, [nombre], ¿cómo estás? Te saluda [tu nombre], del equipo de Seguridad y Safety Hospitalaria.
 
-        <hr>
+Antes de nuestra videollamada, me gustaría conocerte un poco para aprovechar mejor nuestro encuentro.
 
+• ¿A qué te dedicas actualmente?
+• ¿Qué te motivó a solicitar información sobre nuestro programa?
+• ¿Qué te gustaría lograr con esta formación?
+• Si el programa se ajusta a lo que buscas, ¿estarías preparado para invertir en tu formación profesional?
+
+Perfecto, muchas gracias por compartirlo conmigo.
+
+En nuestra videollamada te explicaré cómo funciona el programa, sus beneficios y aclararemos todas tus dudas.
+
+¿Me confirmas tu disponibilidad para el [día] a las [hora]?
+
+¡Excelente! Nos vemos pronto. Que tengas un maravilloso día.</div>
+      </div>
+    </div>
+
+    <div id="precall-institutional-tab" class="tab-panel">
+      <div class="script-doc">
         <h2>Guion de precall institucional</h2>
         <p class="step-meta">Antes de la videollamada · 3–5 minutos</p>
         <p class="goal">Objetivo: conocer las necesidades de la institución, identificar a los responsables de la decisión y confirmar la asistencia.</p>
@@ -669,6 +689,15 @@
         </ul>
         <div class="say"><span class="say-label">Decir</span>Perfecto, muchas gracias por compartir esta información.<br><br>Durante nuestra videollamada le presentaremos el programa y las opciones de capacitación que mejor se adapten a su institución.<br><br>¿Me confirma su disponibilidad para el [día] a las [hora]?<br><br>Muchas gracias por su tiempo. ¡Nos vemos pronto!</div>
         <p class="goal">Recomendación: confirma los datos que ya constan en el CRM sin repetir preguntas innecesarias. Procura que participe en la videollamada la persona responsable de aprobar la capacitación.</p>
+      </div>
+    </div>
+
+    <div id="script-tab" class="tab-panel">
+      <div class="script-doc">
+        <p style="font-size:12px; color:#5a6b80; margin:0 0 20px;">Uso interno del equipo de ventas.</p>
+
+        <h2>Antes de la llamada</h2>
+        <p style="margin:0 0 20px;">Revisa en el CRM (pestaña Leads) los datos que el lead ya dejó en el formulario: nombre, institución, tamaño del equipo. Entra con esa información ya en mente — no se la vuelvas a preguntar como si no supieras nada.</p>
 
         <hr>
 
@@ -1025,7 +1054,7 @@
   </div>
 </div>
 
-<script src="admin.js?v=c97dbfdc4738"></script>
+<script src="admin.js?v=precall-tabs-20261219"></script>
 <script>
 (function(){
   const loginScreen = document.getElementById('login-screen');

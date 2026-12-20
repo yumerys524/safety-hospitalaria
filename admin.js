@@ -666,6 +666,15 @@
   const individualSalesFeedback = document.getElementById('individual-sales-feedback');
   const individualScriptInput = document.getElementById('individual-script-input');
   const individualSalesUrl = '/api/admin/individual-sales';
+  const precallIndividualScript = document.getElementById('precall-individual-script');
+  const defaultPrecall = precallIndividualScript.textContent;
+
+  // Preserve the stored resource (and admin editor) while showing each script in its own tab.
+  function splitIndividualScript(script) {
+    const full = typeof script === 'string' ? script : '';
+    const match = full.match(/^\s*(GUION DE PRECALL[^\n]*\n[\s\S]*?)\n\s*(?:[─—-]{3,}\s*\n\s*)?(GUION DE VENTAS[^\n]*[\s\S]*)$/i);
+    return match ? { precall: match[1].trim(), sales: match[2].trim() } : { precall: defaultPrecall, sales: full };
+  }
 
   async function loadIndividualSales() {
     individualSalesStatus.hidden = false;
@@ -682,7 +691,9 @@
       individualSalesDeck.hidden = !hasPresentation;
       presentationTwo.hidden = !hasPresentation;
       for (const link of onlineLinks) link.hidden = !hasPreview;
-      individualSalesScript.textContent = script;
+      const { precall, sales } = splitIndividualScript(script);
+      precallIndividualScript.textContent = precall;
+      individualSalesScript.textContent = sales;
       if (!individualScriptInput.value) individualScriptInput.value = script;
     } catch {
       individualSalesStatus.textContent = 'No se pudieron cargar los recursos. Vuelve a abrir la pestaña.';
@@ -743,7 +754,7 @@
       currentRole = role;
       individualSalesForm.hidden = role !== 'admin';
       previewForm.hidden = role !== 'admin';
-      const resourceTab = document.querySelector('#individual-sales-tab.active, #presentation-tab.active');
+      const resourceTab = document.querySelector('#individual-sales-tab.active, #presentation-tab.active, #precall-individual-tab.active');
       if (resourceTab) loadIndividualSales();
       loadDay();
       loadLeads();
@@ -757,10 +768,11 @@
       if (tabId === 'day-tab') loadDay();
       if (tabId === 'leads-tab') loadLeads();
       if (tabId === 'admin-tab') loadUsers();
-      if (tabId === 'individual-sales-tab' || tabId === 'presentation-tab') loadIndividualSales();
+      if (tabId === 'individual-sales-tab' || tabId === 'presentation-tab' || tabId === 'precall-individual-tab') loadIndividualSales();
     },
     clearIndividualSales() {
       individualSalesForm.reset();
+      precallIndividualScript.textContent = defaultPrecall;
       individualSalesForm.hidden = true;
       individualSalesScript.textContent = '';
       individualSalesDeck.hidden = true;
