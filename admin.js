@@ -747,6 +747,30 @@
     }
   });
 
+  // ===================== Auto-refresh (leads tab) =====================
+  // Leads can change server-side at any time (e.g. the GHL booking webhook
+  // moving a lead to "llamada agendada"), and the admin page has no realtime
+  // push, so a tab left open can silently show a stale status. Poll while the
+  // leads tab is visible, and refresh immediately when the tab regains focus.
+
+  const LEADS_REFRESH_MS = 30000;
+  let leadsRefreshTimer = null;
+
+  function isLeadsTabActive() {
+    return document.getElementById('leads-tab').classList.contains('active');
+  }
+
+  function startLeadsAutoRefresh() {
+    if (leadsRefreshTimer) return;
+    leadsRefreshTimer = setInterval(() => {
+      if (!document.hidden && isLeadsTabActive()) loadLeads();
+    }, LEADS_REFRESH_MS);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && isLeadsTabActive()) loadLeads();
+  });
+
   // ===================== Public API =====================
 
   window.CRM = {
@@ -758,6 +782,7 @@
       if (resourceTab) loadIndividualSales();
       loadDay();
       loadLeads();
+      startLeadsAutoRefresh();
       if (role === 'admin') {
         loadUsers();
       } else {
